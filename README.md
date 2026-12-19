@@ -15,6 +15,7 @@ breakcore-кадр. Страница чтения оформлена как бу
 - [Редактируемая версия отчёта (DOCX)](report/otchet.docx).
 - [Скриншоты](screenshots/) — финальные экраны сайта.
 - [Этапы дизайна](design/) — референсы, макеты и история проектирования.
+- [Итоговый архив (Releases)](https://github.com/BlackCat312/manga-library/releases/latest).
 
 <details>
 <summary>Превью интерфейса</summary>
