@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Запись — MANGA LIBRARY{% endblock %}
+
+{% block body_attrs %}data-manga-id="{{ manga_id }}"{% endblock %}
+
+{% block content %}
+<div class="thread-page">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Навигация по разделам">
+            <a href="{{ url_for('index_page') }}">Каталог</a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-title">Запись</span>
+        </nav>
+
+        <div id="manga-detail" class="manga-detail" aria-live="polite">
+            <div class="loading-panel">Загрузка записи</div>
+        </div>
+
+        <section class="chapter-panel" id="chapters-panel" aria-labelledby="chapters-title" hidden>
+            <h2 class="section-label" id="chapters-title">
+                Главы <span id="chapter-summary"></span>
+            </h2>
+            <div class="files" id="chapters-list">
+                <div class="loading-panel">Загрузка глав</div>
+            </div>
+        </section>
+
+        <section class="reviews-panel" id="reviews-panel" aria-labelledby="reviews-title" hidden>
+            <h2 class="section-label" id="reviews-title">
+                Отзывы
+                <span>
+                    <span id="reviews-count">0</span>
+                    <span aria-hidden="true"> / </span>
+                    <span id="average-rating"></span>
+                </span>
+            </h2>
+
+            <div id="reviews-list">
+                <div class="loading-panel">Загрузка отзывов</div>
+            </div>
+
+            {% if current_user %}
+                <form class="reply-form" id="review-form" novalidate>
+                    <div class="reply-form__head">
+                        <h2>Оставить отзыв</h2>
+                        <span>вы вошли как {{ current_user.username }}</span>
+                    </div>
+                    <div class="reply-form__grid">
+                        <div class="field">
+                            <label for="review-rating">Оценка</label>
+                            <select id="review-rating" name="rating">
+                                <option value="5">5 — шедевр</option>
+                                <option value="4">4 — отлично</option>
+                                <option value="3">3 — неплохо</option>
+                                <option value="2">2 — слабо</option>
+                                <option value="1">1 — не подошло</option>
+                            </select>
+                            <p class="error" data-error-for="rating" id="review-rating-error" role="alert"></p>
+                        </div>
+                        <div class="field">
+                            <label for="review-text">Текст отзыва</label>
+                            <textarea id="review-text" name="text" maxlength="1000"
+                                      placeholder="Кратко опишите впечатление от тайтла"
+                                      aria-describedby="review-text-hint"></textarea>
+                            <p class="reply-form__hint" id="review-text-hint">От 3 до 1000 символов. Отзыв появится сразу после публикации.</p>
+                            <p class="error" data-error-for="text" id="review-text-error" role="alert"></p>
+                        </div>
+                    </div>
+                    <p class="error form-error" data-form-error role="alert"></p>
+                    <div class="reply-form__footer">
+                        <p class="reply-form__hint">без спойлеров в заголовке / уважайте авторов</p>
+                        <button class="btn btn--solid" type="submit" id="review-submit">Отправить</button>
+                    </div>
+                </form>
+            {% else %}
+                <div class="login-note">
+                    <p>Отзывы доступны авторизованным читателям. Войдите, чтобы поставить оценку.</p>
+                    <a class="btn btn--solid" href="{{ url_for('login_page', next=request.path) }}">Войти</a>
+                </div>
+            {% endif %}
+        </section>
+
+        <noscript>
+            <div class="error-banner">Для загрузки записи, глав и отзывов включите JavaScript.</div>
+        </noscript>
+    </div>
+</div>
+{% endblock %}

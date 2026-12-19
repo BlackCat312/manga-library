@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#060607">
+    <meta name="description" content="MANGA LIBRARY — онлайн-библиотека манги: каталог, главы, отзывы, читательский прогресс и печатный PDF-каталог.">
+    <title>{% block title %}MANGA LIBRARY{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% if active_page == 'reader' %}
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/reader.css') }}">
+    {% endif %}
+</head>
+<body data-page="{{ active_page|default('') }}"
+      data-authenticated="{{ 'true' if current_user else 'false' }}"
+      data-user-role="{{ current_user.role if current_user else '' }}"
+      {% block body_attrs %}{% endblock %}>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="{{ url_for('index_page') }}" aria-label="MANGA LIBRARY — на главную">
+            <span class="brand__mark" aria-hidden="true">ML</span>
+            <span class="brand__text">MANGA LIBRARY</span>
+            <span class="brand__sub">漫画図書館</span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="{{ url_for('index_page') }}"{% if active_page in ['catalog', 'manga', 'reader'] %} class="is-active" aria-current="page"{% endif %}>Каталог</a>
+            <a href="{{ url_for('index_page') }}#tirazh">Тираж</a>
+            {% if current_user %}
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('admin_page') }}"{% if active_page == 'admin' %} class="is-active" aria-current="page"{% endif %}>Админка</a>
+                {% endif %}
+                <a href="{{ url_for('profile_page') }}"{% if active_page == 'profile' %} class="is-active" aria-current="page"{% endif %}>Профиль</a>
+                <button type="button" id="logout-btn">Выход</button>
+            {% else %}
+                <a href="{{ url_for('login_page') }}"{% if active_page == 'login' %} class="is-active" aria-current="page"{% endif %}>Вход</a>
+                <a class="nav__login{% if active_page == 'register' %} is-active{% endif %}" href="{{ url_for('register_page') }}"{% if active_page == 'register' %} aria-current="page"{% endif %}>Регистрация</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer__inner">
+        <div>
+            <p class="footer__brand">MANGA LIBRARY</p>
+            <p class="footer__copy">
+                Онлайн-библиотека манги. Каталог, главы, отзывы, читательский прогресс и печатный PDF-каталог.
+            </p>
+        </div>
+        <div class="footer__right">
+            <a href="{{ url_for('index_page') }}">Каталог</a> /
+            <a href="{{ url_for('index_page') }}#tirazh">Тираж</a><br>
+            2026
+        </div>
+    </div>
+</footer>
+
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

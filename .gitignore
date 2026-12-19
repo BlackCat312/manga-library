@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.deps/
+vendor_wheels/
+
+# Локальные артефакты
+.tmp*
+.pkg*/
+.idea/
+.vscode/
+node_modules/
+edge-profile*/
+.edge-*/
+.edge-*
+edge-cdp.pid
+data/
+manga-library.zip
+
+# Секреты и локальная конфигурация
+.env
+.env.*
+!.env.example
+
+# База: рабочая SQLite создаётся скриптом init_db.py,
+# но демонстрационная library.db включается в репозиторий.
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+*.log

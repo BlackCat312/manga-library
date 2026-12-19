@@ -1,0 +1,26 @@
+# Всё, что не нужно внутри образа приложения.
+.git
+.github
+.gitignore
+.deps
+.venv
+__pycache__
+*.pyc
+*.pyo
+.tmp
+pytemp
+vendor_wheels
+node_modules
+edge-*
+.edge-*
+.idea
+design
+tools
+tmp-*
+.env
+library.db
+*.db
+*.sqlite3
+report
+screenshots
+manga-library.zip

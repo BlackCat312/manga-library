@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — MANGA LIBRARY{% endblock %}
+
+{% block content %}
+<div class="container">
+<section class="auth-layout" aria-labelledby="register-title">
+    <aside class="auth-aside" aria-hidden="true">
+        <p class="eyebrow">// читательский профиль</p>
+        <div class="auth-big">СОБИРАТЬ</div>
+        <p class="auth-copy">
+            Аккаунт читателя сохраняет прогресс, закладки, отзывы и персональный
+            PDF «Лист читателя».
+        </p>
+        <div class="auth-code">
+            <span>логин</span>
+            <span>email</span>
+            <span>пароль</span>
+        </div>
+    </aside>
+
+    <div class="form-card">
+        <p class="eyebrow">// регистрация</p>
+        <h1 class="section-title" id="register-title">Регистрация</h1>
+        <p class="form-note">Создайте читательский аккаунт. Новые пользователи получают роль user.</p>
+
+        <form class="form" id="register-form" novalidate>
+            <div class="form-field">
+                <label for="register-username">Логин</label>
+                <input class="input" type="text" id="register-username" name="username"
+                       autocomplete="username" minlength="3" maxlength="32"
+                       placeholder="Например, manga_fan" required>
+                <p class="field-hint">От 3 до 32 символов: буквы, цифры, дефис, подчёркивание.</p>
+                <p class="error" id="register-username-error" data-error-for="username" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="register-email">Email</label>
+                <input class="input" type="email" id="register-email" name="email"
+                       autocomplete="email" maxlength="254"
+                       placeholder="reader@example.com" required>
+                <p class="error" id="register-email-error" data-error-for="email" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="register-password">Пароль</label>
+                    <input class="input" type="password" id="register-password" name="password"
+                           autocomplete="new-password" minlength="6" maxlength="128"
+                           placeholder="Минимум 6 символов" required>
+                    <p class="error" id="register-password-error" data-error-for="password" role="alert"></p>
+                </div>
+                <div class="form-field">
+                    <label for="register-password-confirm">Повтор пароля</label>
+                    <input class="input" type="password" id="register-password-confirm" name="password_confirm"
+                           autocomplete="new-password" minlength="6" maxlength="128"
+                           placeholder="Повторите пароль" required>
+                    <p class="error" id="register-password-confirm-error" data-error-for="password_confirm" role="alert"></p>
+                </div>
+            </div>
+
+            <ul class="password-rules" aria-label="Требования к паролю">
+                <li>не менее 6 символов;</li>
+                <li>не более 128 символов;</li>
+                <li>пароль передаётся по HTTPS в промышленной эксплуатации.</li>
+            </ul>
+
+            <p class="error form-error" data-form-error role="alert"></p>
+
+            <button class="btn btn--solid btn-wide" type="submit" id="register-submit">Создать аккаунт</button>
+        </form>
+
+        <p class="form-alt">
+            Уже есть аккаунт?
+            <a href="{{ url_for('login_page', next=request.args.get('next')) }}">Войти</a>
+        </p>
+    </div>
+</section>
+</div>
+{% endblock %}

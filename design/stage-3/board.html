@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MANGA LIBRARY — каталог манги</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/mock.css">
+</head>
+<body class="page-board">
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="board.html">
+            <span class="brand__mark" aria-hidden="true">ML</span>
+            <span class="brand__text">MANGA LIBRARY</span>
+            <span class="brand__sub">漫画図書館</span>
+        </a>
+        <nav class="nav" aria-label="Навигация">
+            <a class="is-active" href="board.html">Каталог</a>
+            <a href="#tirazh">Тираж</a>
+            <a href="#">Профиль</a>
+            <a class="nav__login" href="#">Вход</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+            <div class="hero__copy">
+                <p class="kicker">// каталог манги</p>
+                <h1 class="hero__title" id="hero-title">MANGA<br>LIBRARY</h1>
+                <p class="hero__lead">
+                    Онлайн-библиотека манги. Восемнадцать записей, пятьдесят четыре главы
+                    и двадцать семь отзывов. Читайте, собирайте закладки и оставляйте пометки.
+                </p>
+                <div class="hero__stats" aria-label="Статистика библиотеки">
+                    <span><strong>18</strong> записей</span>
+                    <span><strong>54</strong> главы</span>
+                    <span><strong>27</strong> отзывов</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="container">
+            <div class="catalog__head">
+                <div>
+                    <h2 class="catalog__title" id="catalog-title">Каталог</h2>
+                    <p class="catalog__sub">// 18 записей / 54 главы / 27 отзывов</p>
+                </div>
+                <div class="catalog__meta">
+                    найдено: <strong>18</strong><br>
+                    страница 1 из 2
+                </div>
+            </div>
+
+            <form class="filters" action="#" method="get">
+                <div class="field">
+                    <label for="search">Поиск по каталогу</label>
+                    <input class="input" id="search" name="q" type="search"
+                           placeholder="название, автор, жанр..." autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="genre">Жанр</label>
+                    <select id="genre" name="genre">
+                        <option>Все жанры</option>
+                        <option>Тёмное фэнтези</option>
+                        <option>Психологический триллер</option>
+                        <option>Киберпанк</option>
+                        <option>Сёнэн</option>
+                    </select>
+                </div>
+                <button class="btn btn--red" type="submit">Найти</button>
+                <button class="btn" type="reset">Сброс</button>
+            </form>
+
+            <div class="thread-grid">
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/20th-century-boys.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0017</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/20th-century-boys.jpg" alt="Обложка манги 20th Century Boys">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">20th Century Boys</h3>
+                        <p class="thread-card__author">Naoki Urasawa</p>
+                        <div class="thread-card__data">
+                            <span>1999</span>
+                            <span>Психологический триллер</span>
+                            <span class="replies">1 отзыв</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/akira.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0016</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/akira.jpg" alt="Обложка манги Akira">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Akira</h3>
+                        <p class="thread-card__author">Katsuhiro Otomo</p>
+                        <div class="thread-card__data">
+                            <span>1982</span>
+                            <span>Киберпанк</span>
+                            <span class="replies">1 отзыв</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/berserk.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0001</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/berserk.jpg" alt="Обложка манги Berserk">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Berserk</h3>
+                        <p class="thread-card__author">Kentaro Miura</p>
+                        <div class="thread-card__data">
+                            <span>1989</span>
+                            <span>Тёмное фэнтези</span>
+                            <span class="replies">2 отзыва</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/fullmetal-alchemist.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0011</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/fullmetal-alchemist.jpg" alt="Обложка манги Fullmetal Alchemist">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Fullmetal Alchemist</h3>
+                        <p class="thread-card__author">Hiromu Arakawa</p>
+                        <div class="thread-card__data">
+                            <span>2001</span>
+                            <span>Сёнэн</span>
+                            <span class="replies">2 отзыва</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/ghost-in-the-shell.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0015</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/ghost-in-the-shell.jpg" alt="Обложка манги Ghost in the Shell">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Ghost in the Shell</h3>
+                        <p class="thread-card__author">Masamune Shirow</p>
+                        <div class="thread-card__data">
+                            <span>1989</span>
+                            <span>Киберпанк</span>
+                            <span class="replies">1 отзыв</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/monster.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0003</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/monster.jpg" alt="Обложка манги Monster">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Monster</h3>
+                        <p class="thread-card__author">Naoki Urasawa</p>
+                        <div class="thread-card__data">
+                            <span>1994</span>
+                            <span>Психологический триллер</span>
+                            <span class="replies">2 отзыва</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/vinland-saga.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0004</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 5.0</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/vinland-saga.jpg" alt="Обложка манги Vinland Saga">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Vinland Saga</h3>
+                        <p class="thread-card__author">Makoto Yukimura</p>
+                        <div class="thread-card__data">
+                            <span>2005</span>
+                            <span>Историческое приключение</span>
+                            <span class="replies">1 отзыв</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="thread-card" href="thread.html" style="--cover: url('/assets/covers/attack-on-titan.jpg')">
+                    <div class="thread-card__bar">
+                        <span class="no">No. 0009</span>
+                        <span class="op">OP</span>
+                        <span class="score">★ 4.5</span>
+                    </div>
+                    <div class="thread-card__img">
+                        <img src="assets/covers/attack-on-titan.jpg" alt="Обложка манги Attack on Titan">
+                    </div>
+                    <div class="thread-card__body">
+                        <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                        <h3 class="thread-card__title">Attack on Titan</h3>
+                        <p class="thread-card__author">Hajime Isayama</p>
+                        <div class="thread-card__data">
+                            <span>2009</span>
+                            <span>Тёмное фэнтези</span>
+                            <span class="replies">2 отзыва</span>
+                            <span>3 главы</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="pagination" aria-label="Страницы каталога">
+                <span class="page page--active">1</span>
+                <a class="page" href="#">2</a>
+                <a class="page" href="#">→</a>
+                <span class="page page--gap">// 18 записей</span>
+            </nav>
+        </div>
+    </section>
+
+    <section class="tirazh" id="tirazh" aria-labelledby="tirazh-title">
+        <div class="container">
+            <div class="tirazh__card">
+                <div>
+                    <p class="tirazh__eyebrow">PDF-каталог</p>
+                    <h2 class="tirazh__title" id="tirazh-title">ТИРАЖ</h2>
+                    <p class="tirazh__text">
+                        Восемнадцать записей, двенадцать жанров и обложки — одним файлом.
+                        Для печати и пометок на полях.
+                    </p>
+                    <a class="btn" href="#">Скачать PDF</a>
+                </div>
+                <div class="tirazh__side">
+                    <div class="tirazh__stamp" aria-hidden="true">18</div>
+                    <div class="tirazh__meta">
+                        PDF / A4<br>
+                        18 записей<br>
+                        2026
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer__inner">
+        <div>
+            <p class="footer__brand">MANGA LIBRARY</p>
+            <p class="footer__copy">
+                Онлайн-библиотека манги. Каталог, главы, отзывы, читательский прогресс и печатный PDF.
+            </p>
+        </div>
+        <div class="footer__right">
+            18 записей / 54 главы / 27 отзывов<br>
+            2026
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — MANGA LIBRARY{% endblock %}
+
+{% block content %}
+<div class="container">
+<section class="auth-layout" aria-labelledby="login-title">
+    <aside class="auth-aside" aria-hidden="true">
+        <p class="eyebrow">// читательский доступ</p>
+        <div class="auth-big">ЧИТАТЬ</div>
+        <p class="auth-copy">
+            Войдите, чтобы сохранять прогресс, собирать закладки, оставлять отзывы
+            и выгружать «Лист читателя».
+        </p>
+        <div class="auth-code">
+            <span>каталог</span>
+            <span>прогресс</span>
+            <span>закладки</span>
+            <span>отзывы</span>
+        </div>
+    </aside>
+
+    <div class="form-card">
+        <p class="eyebrow">// вход</p>
+        <h1 class="section-title" id="login-title">Вход</h1>
+        <p class="form-note">Введите логин или email и пароль. Поля проверяются до отправки запроса.</p>
+
+        <form class="form" id="login-form" novalidate>
+            <div class="form-field">
+                <label for="login-username">Логин или email</label>
+                <input class="input" type="text" id="login-username" name="username"
+                       autocomplete="username" minlength="3" maxlength="254"
+                       placeholder="Ваш логин или email" required>
+                <p class="error" id="login-username-error" data-error-for="username" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="login-password">Пароль</label>
+                <input class="input" type="password" id="login-password" name="password"
+                       autocomplete="current-password" minlength="6" maxlength="128"
+                       placeholder="Минимум 6 символов" required>
+                <p class="field-hint">Пароль не хранится в открытом виде: на сервере только его хеш.</p>
+                <p class="error" id="login-password-error" data-error-for="password" role="alert"></p>
+            </div>
+
+            <p class="error form-error" data-form-error role="alert"></p>
+
+            <button class="btn btn--solid btn-wide" type="submit" id="login-submit">Войти</button>
+        </form>
+
+        <p class="form-alt">
+            Нет аккаунта?
+            <a href="{{ url_for('register_page', next=request.args.get('next')) }}">Зарегистрироваться</a>
+        </p>
+    </div>
+</section>
+</div>
+{% endblock %}

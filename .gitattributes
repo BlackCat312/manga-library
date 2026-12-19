@@ -1,0 +1,13 @@
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg text
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.docx binary
+*.zip binary
+*.db binary

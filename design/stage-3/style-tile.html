@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MANGA LIBRARY — style tile</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/mock.css">
+</head>
+<body class="page-tile">
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="style-tile.html">
+            <span class="brand__mark" aria-hidden="true">ML</span>
+            <span class="brand__text">MANGA LIBRARY</span>
+            <span class="brand__sub">STYLE TILE</span>
+        </a>
+        <nav class="nav" aria-label="Навигация style tile">
+            <a href="board.html">Каталог</a>
+            <a href="thread.html">Запись</a>
+            <a href="#" class="is-active">Система</a>
+        </nav>
+    </div>
+</header>
+
+<main class="tile-page">
+    <div class="container">
+        <section class="tile-intro">
+            <div>
+                <p class="kicker">// art direction / stage 03 / revision 2</p>
+                <h1>БИБЛИОТЕКА<br>ПЕРВЫМ.</h1>
+            </div>
+            <div>
+                <p>
+                    Каталог, обложки и чтение — главный слой. Фон, 2ch-разметка,
+                    номера и типографика создают атмосферу, но не рассказывают
+                    о себе легенду.
+                </p>
+                <div class="tile-intro__links">
+                    <a class="btn btn--solid" href="board.html">Открыть каталог</a>
+                    <a class="btn" href="thread.html">Открыть запись</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile-section" aria-labelledby="refs-title">
+            <div class="tile-head">
+                <h2 id="refs-title">Референсы</h2>
+                <p>Атмосфера. Не буквальные ассеты, кроме фона.</p>
+            </div>
+            <div class="ref-grid">
+                <figure class="ref-card">
+                    <img src="assets/reference/ref-01.jpg" alt="Референс: глитч-обложка с лицом и стикером">
+                    <figcaption>01 / лицо, стикер, кислотная серия</figcaption>
+                </figure>
+                <figure class="ref-card">
+                    <img src="assets/reference/ref-02.jpg" alt="Референс: тёмный пиксельный портрет">
+                    <figcaption>02 / низкое разрешение, CRT</figcaption>
+                </figure>
+                <figure class="ref-card">
+                    <img src="assets/reference/ref-03.jpg" alt="Референс: лицо, штрихкод, цветные каналы">
+                    <figcaption>03 / лицо, штрихкод, пурпур и циан, фон</figcaption>
+                </figure>
+            </div>
+            <p class="tile-note">
+                Третий референс используется как фон сайта. Остальные — только как настроение.
+            </p>
+        </section>
+
+        <section class="tile-section" aria-labelledby="palette-title">
+            <div class="tile-head">
+                <h2 id="palette-title">Палитра</h2>
+                <p>Без токсичного зелёного. Цвет — у изображения, не у кнопок.</p>
+            </div>
+            <div class="swatches">
+                <div class="swatch" style="background:#060607;color:#f1ebde"><strong>CRT-чёрный</strong><span>#060607</span></div>
+                <div class="swatch" style="background:#0e1720;color:#f1ebde"><strong>Глубокий синий</strong><span>#0E1720</span></div>
+                <div class="swatch" style="background:#f1ebde;color:#060607"><strong>Старый текст</strong><span>#F1EBDE</span></div>
+                <div class="swatch" style="background:#9b9e99;color:#060607"><strong>Пепел</strong><span>#9B9E99</span></div>
+                <div class="swatch" style="background:#ff4238;color:#060607"><strong>Красный</strong><span>#FF4238</span></div>
+                <div class="swatch" style="background:#61d7e4;color:#060607"><strong>Циан</strong><span>#61D7E4</span></div>
+                <div class="swatch" style="background:#ff2e9a;color:#060607"><strong>Пурпур</strong><span>#FF2E9A</span></div>
+                <div class="swatch" style="background:#e7d7a2;color:#060607"><strong>Маркер</strong><span>#E7D7A2</span></div>
+                <div class="swatch" style="background:#d9cfb8;color:#060607"><strong>Бумага</strong><span>#D9CFB8</span></div>
+                <div class="swatch" style="background:#c3b79c;color:#060607"><strong>Бумага в тени</strong><span>#C3B79C</span></div>
+            </div>
+        </section>
+
+        <section class="tile-section" aria-labelledby="type-title">
+            <div class="tile-head">
+                <h2 id="type-title">Типографика</h2>
+                <p>Пять шрифтов, у каждого своя задача.</p>
+            </div>
+            <div class="type-grid">
+                <div class="type-specimen">
+                    <p class="type-specimen__sample sample-display">MANGA<br>LIBRARY</p>
+                    <p class="type-specimen__label">Oswald / 600 / заголовки и плакат</p>
+                </div>
+                <div class="type-specimen">
+                    <p class="type-specimen__sample sample-serif">Тираж</p>
+                    <p class="type-specimen__label">PT Serif / 700 / только бумага и печать</p>
+                </div>
+                <div class="type-specimen">
+                    <p class="type-specimen__sample" style="font-size:18px">Онлайн-библиотека манги. Читайте, собирайте закладки и оставляйте отзывы.</p>
+                    <p class="type-specimen__label">PT Sans / 400 / основной текст</p>
+                </div>
+                <div class="type-specimen">
+                    <p class="type-specimen__sample" style="font-family:var(--mono);font-size:17px">No. 0001 / OP / 18.12.2026</p>
+                    <p class="type-specimen__label">IBM Plex Mono / 400 / номера, даты, метаданные</p>
+                </div>
+                <div class="type-specimen">
+                    <p class="type-specimen__sample sample-jp">漫画図書館</p>
+                    <p class="type-specimen__label">DotGothic16 / 400 / японские подписи</p>
+                </div>
+                <div class="type-specimen">
+                    <p class="type-specimen__sample" style="font-family:var(--display);font-size:18px;letter-spacing:0.02em;text-transform:uppercase">MANGA LIBRARY / КАТАЛОГ</p>
+                    <p class="type-specimen__label">Смешивать шрифты, но не роли</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile-section" aria-labelledby="components-title">
+            <div class="tile-head">
+                <h2 id="components-title">Компоненты</h2>
+                <p>Каталог, запись и отзыв собраны из одного набора.</p>
+            </div>
+            <div class="component-grid">
+                <div class="specimen-panel">
+                    <h3>запись каталога</h3>
+                    <a class="thread-card specimen-card" href="thread.html" style="--cover: url('/assets/covers/berserk.jpg')">
+                        <div class="thread-card__bar">
+                            <span class="no">No. 0001</span>
+                            <span class="op">OP</span>
+                            <span class="score">★ 5.0</span>
+                        </div>
+                        <div class="thread-card__img">
+                            <img src="assets/covers/berserk.jpg" alt="Обложка Berserk">
+                        </div>
+                        <div class="thread-card__body">
+                            <span class="thread-card__arrow" aria-hidden="true">↗</span>
+                            <h3 class="thread-card__title">Berserk</h3>
+                            <p class="thread-card__author">Kentaro Miura</p>
+                            <div class="thread-card__data">
+                                <span>1989</span>
+                                <span>Тёмное фэнтези</span>
+                                <span class="replies">2 отзыва</span>
+                                <span>3 главы</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="specimen-panel">
+                    <h3>отзыв</h3>
+                    <div class="specimen-post">
+                        <div class="reply__meta">
+                            <span class="reply__no">No. 0002</span>
+                            <span class="reply__user">reader</span>
+                            <span class="reply__rating">★★★★★</span>
+                        </div>
+                        <p class="reply__text">
+                            Тёмная атмосфера и детальная графика создают один из самых
+                            цельных фэнтезийных миров.
+                        </p>
+                    </div>
+                    <div class="specimen-row">
+                        <span class="field__label">подпись</span>
+                        <a class="btn btn--solid" href="#">Читать</a>
+                        <a class="btn" href="#">В закладки</a>
+                        <a class="btn btn--red" href="#">Удалить</a>
+                    </div>
+                </div>
+
+                <div class="specimen-panel">
+                    <h3>форма отзыва</h3>
+                    <div class="field" style="margin-bottom:12px">
+                        <label for="tile-rating">Оценка</label>
+                        <select id="tile-rating">
+                            <option>★★★★★ — 5</option>
+                            <option>★★★★☆ — 4</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="tile-text">Текст</label>
+                        <textarea id="tile-text" placeholder="Напишите отзыв..."></textarea>
+                    </div>
+                </div>
+
+                <div class="specimen-panel">
+                    <h3>метаданные</h3>
+                    <div class="specimen-row">
+                        <span class="tag tag--red">ongoing</span>
+                        <span class="tag">1989</span>
+                        <span class="tag tag--cyan">2 отзыва</span>
+                    </div>
+                    <div class="op__file" style="margin:0 0 15px">
+                        <span>FILE: berserk.jpg</span>
+                        <span>128 KB / 460×657</span>
+                    </div>
+                    <div class="barcode" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="print-strip" style="margin-top:22px">
+                <strong>ТИРАЖ</strong>
+                <span>PDF / A4 / 18 записей</span>
+                <span>2026</span>
+            </div>
+        </section>
+
+        <section class="tile-section" aria-labelledby="bg-title">
+            <div class="tile-head">
+                <h2 id="bg-title">Фон</h2>
+                <p>Присланный breakcore-кадр. Тёмный слой — чтобы читался каталог.</p>
+            </div>
+            <div class="bg-sample">
+                <div class="bg-sample__copy">
+                    <p class="kicker">// фон</p>
+                    <p class="bg-sample__title">Каталог поверх изображения</p>
+                    <p class="bg-sample__text">
+                        Баннер не рассказывает историю. Он задаёт воздух вокруг библиотеки.
+                    </p>
+                </div>
+            </div>
+            <p class="tile-note">
+                На страницах фон фиксированный, с затемнением и сканлайнами.
+            </p>
+        </section>
+
+        <section class="tile-section" aria-labelledby="rules-title">
+            <div class="tile-head">
+                <h2 id="rules-title">Правила</h2>
+                <p>Что удерживает библиотеку на первом месте.</p>
+            </div>
+            <div class="rules-grid">
+                <article class="rule">
+                    <span class="rule__num">01</span>
+                    <h3>Каталог главнее фона</h3>
+                    <p>Поиск, обложки, названия и главы — первое, что видит человек. Фон — вторая скрипка.</p>
+                </article>
+                <article class="rule">
+                    <span class="rule__num">02</span>
+                    <h3>Атмосфера молчит</h3>
+                    <p>Никаких легенд и объяснений. Настроение должно ощущаться, а не читаться в тексте.</p>
+                </article>
+                <article class="rule">
+                    <span class="rule__num">03</span>
+                    <h3>2ch — это структура</h3>
+                    <p>Номера, OP, обложки, ответы. Мы берём сетку интернета, а не разыгрываем легенду.</p>
+                </article>
+                <article class="rule">
+                    <span class="rule__num">04</span>
+                    <h3>Без токсичного зелёного</h3>
+                    <p>Цвет живёт в изображении. Интерфейс — кость, красный, циан и бумага.</p>
+                </article>
+                <article class="rule">
+                    <span class="rule__num">05</span>
+                    <h3>Глитч — событие</h3>
+                    <p>Скан и сбой появляются на hover и в изображениях, а не мигают всё время.</p>
+                </article>
+                <article class="rule">
+                    <span class="rule__num">06</span>
+                    <h3>Бумага — у тиража</h3>
+                    <p>Тёплый лист и PT Serif живут только в печатном PDF. Это граница цифрового и напечатанного.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="tile-section" aria-labelledby="credits-title">
+            <div class="tile-head">
+                <h2 id="credits-title">Ассеты</h2>
+                <p>Всё, что нужно знать перед этапом 4.</p>
+            </div>
+            <ul class="credit-list">
+                <li><strong>Шрифты:</strong> Oswald, PT Sans, IBM Plex Mono, DotGothic16, PT Serif — SIL Open Font License.</li>
+                <li><strong>Фон:</strong> референс заказчика, breakcore-bg.jpg.</li>
+                <li><strong>Обложки:</strong> демонстрационные изображения из AniList; права у правообладателей.</li>
+                <li><strong>Референсы:</strong> предоставлены заказчиком, использованы в style tile.</li>
+                <li><strong>Тексты:</strong> демонстрационные, из существующей базы.</li>
+                <li><strong>Дальше:</strong> этап 4 — перенос в рабочее приложение.</li>
+            </ul>
+        </section>
+    </div>
+</main>
+
+</body>
+</html>

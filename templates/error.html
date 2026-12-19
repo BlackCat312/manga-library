@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ code }} — {{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="error-page" aria-labelledby="error-title">
+        <div class="error-card">
+            <p class="eyebrow">// ошибка</p>
+            <p class="error-code">{{ code }}</p>
+            <h1 id="error-title">{{ title }}</h1>
+            <p>{{ message }}</p>
+            <a class="btn btn--solid" href="{{ url_for('index_page') }}">Вернуться в каталог</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

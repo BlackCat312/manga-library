@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог — MANGA LIBRARY{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+        <div class="hero__copy">
+            <p class="kicker">// каталог манги</p>
+            <h1 class="hero__title" id="hero-title">MANGA<br>LIBRARY</h1>
+            <p class="hero__lead">
+                Онлайн-библиотека манги. Читайте, собирайте закладки и оставляйте пометки
+                к прочитанному.
+            </p>
+            <div class="hero__stats" aria-label="Статистика библиотеки">
+                <span><strong id="stat-total">—</strong> <span id="stat-total-label">записей</span></span>
+                <span><strong id="stat-chapters">—</strong> <span id="stat-chapters-label">глав</span></span>
+                <span><strong id="stat-reviews">—</strong> <span id="stat-reviews-label">отзывов</span></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="container">
+        <div class="catalog__head">
+            <div>
+                <h2 class="catalog__title" id="catalog-title">Каталог</h2>
+                <p class="catalog__sub">// поиск, жанры и главы</p>
+            </div>
+            <div class="catalog__meta" aria-live="polite">
+                <span id="results-count">Загрузка каталога…</span>
+            </div>
+        </div>
+
+        <form class="filters" id="filters" role="search" novalidate>
+            <div class="field">
+                <label for="search-input">Поиск по каталогу</label>
+                <input class="input" type="search" id="search-input" name="q"
+                       placeholder="название, автор, жанр..." maxlength="100" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="genre-filter">Жанр</label>
+                <select id="genre-filter" name="genre">
+                    <option value="">Все жанры</option>
+                </select>
+            </div>
+            <button class="btn btn--red" type="submit">Найти</button>
+            <button class="btn" type="button" id="reset-filters">Сброс</button>
+        </form>
+
+        <div class="error-banner" id="catalog-error" role="alert" hidden></div>
+
+        <div class="thread-grid" id="manga-grid" aria-live="polite">
+            <div class="loading-panel">Загрузка каталога</div>
+        </div>
+
+        <nav class="pagination" id="pagination" aria-label="Пагинация каталога"></nav>
+
+        <noscript>
+            <div class="error-banner">Для работы каталога включите JavaScript: поиск и пагинация выполняются на клиенте.</div>
+        </noscript>
+    </div>
+</section>
+
+<section class="tirazh" id="tirazh" aria-labelledby="tirazh-title">
+    <div class="container">
+        <div class="tirazh__card">
+            <div>
+                <p class="tirazh__eyebrow">PDF-каталог</p>
+                <h2 class="tirazh__title" id="tirazh-title">ТИРАЖ</h2>
+                <p class="tirazh__text">
+                    Все записи, жанры и обложки — одним файлом. Для печати и пометок на полях.
+                </p>
+                <a class="btn" href="{{ url_for('api_export_catalog') }}">Скачать PDF</a>
+            </div>
+            <div class="tirazh__side">
+                <div class="tirazh__stamp" aria-hidden="true">PDF</div>
+                <div class="tirazh__meta">
+                    PDF / A4<br>
+                    2026
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — MANGA LIBRARY{% endblock %}
+
+{% block content %}
+<div class="container profile-page">
+    <section class="profile-hero" aria-labelledby="profile-title">
+        <div>
+            <p class="eyebrow">// профиль читателя</p>
+            <h1 class="profile-name" id="profile-title">{{ current_user.username }}</h1>
+            <p class="profile-meta">
+                <span>{{ current_user.email }}</span>
+                <span class="role-pill">{{ 'Администратор' if current_user.role == 'admin' else 'Читатель' }}</span>
+                <span>в системе с {{ current_user.created_at[:10] }}</span>
+            </p>
+        </div>
+        <div class="profile-actions">
+            <a class="btn btn--solid" id="export-reader-pdf" href="{{ url_for('api_export_my_reading') }}">Скачать «Лист читателя»</a>
+            <a class="btn" href="{{ url_for('index_page') }}">В каталог</a>
+        </div>
+    </section>
+
+    <div class="stats-grid profile-stats" id="profile-stats" aria-label="Статистика читателя">
+        <article class="stat-card">
+            <span class="stat-value" id="profile-total">—</span>
+            <span class="stat-label">Тайтлов на полке</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" id="profile-favorites">—</span>
+            <span class="stat-label">В закладках</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" id="profile-completed">—</span>
+            <span class="stat-label">Завершено</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" id="profile-progress">—</span>
+            <span class="stat-label">Средний прогресс</span>
+        </article>
+    </div>
+
+    <section class="panel" aria-labelledby="shelf-title">
+        <div class="panel-head">
+            <div>
+                <p class="eyebrow">// читательский список</p>
+                <h2 class="section-title" id="shelf-title">Моя полка</h2>
+            </div>
+            <div class="shelf-tabs" role="tablist" aria-label="Фильтр читательского списка">
+                <button type="button" class="tab-btn is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+                <button type="button" class="tab-btn" data-filter="favorite" role="tab" aria-selected="false">Закладки</button>
+                <button type="button" class="tab-btn" data-filter="progress" role="tab" aria-selected="false">В процессе</button>
+                <button type="button" class="tab-btn" data-filter="completed" role="tab" aria-selected="false">Завершено</button>
+            </div>
+        </div>
+
+        <div class="error-banner" id="shelf-error" role="alert" hidden></div>
+        <div class="reading-list" id="reading-list" aria-live="polite">
+            <div class="loading-panel">Загрузка читательского списка</div>
+        </div>
+    </section>
+
+    <p class="field-hint profile-export-note">
+        «Лист читателя» формируется в PDF на сервере через ReportLab и содержит список
+        тайтлов, прогресс по главам и сводную статистику пользователя.
+    </p>
+</div>
+{% endblock %}

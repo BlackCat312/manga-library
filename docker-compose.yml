@@ -1,0 +1,22 @@
+# Локальный запуск MANGA LIBRARY в Docker.
+# Данные SQLite сохраняются в именованном томе manga_data.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: manga-library:latest
+    container_name: manga-library
+    ports:
+      - "127.0.0.1:${MANGA_PORT:-5000}:5000"
+    environment:
+      MANGA_DB_PATH: /app/data/library.db
+      MANGA_SECRET_KEY: "${MANGA_SECRET_KEY:-manga-library-docker-dev-key-change-me}"
+      MANGA_COOKIE_SECURE: "${MANGA_COOKIE_SECURE:-0}"
+      MANGA_CORS_ORIGINS: "${MANGA_CORS_ORIGINS:-http://127.0.0.1:5000,http://localhost:5000}"
+    volumes:
+      - manga_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  manga_data:

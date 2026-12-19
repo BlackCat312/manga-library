@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Глава {{ chapter.chapter_number }}. {{ chapter.title }} — {{ chapter.manga_title }}{% endblock %}
+
+{% block body_attrs %}data-manga-id="{{ chapter.manga_id }}" data-chapter-id="{{ chapter.id }}" data-chapter-number="{{ chapter.chapter_number }}"{% endblock %}
+
+{% block content %}
+<div class="reader-page">
+    <div class="container reader-container">
+        <nav class="reader-crumbs" aria-label="Путь к главе">
+            <a href="{{ url_for('index_page') }}">Каталог</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ url_for('manga_page', manga_id=chapter.manga_id) }}">{{ chapter.manga_title }}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Глава {{ chapter.chapter_number }}</span>
+        </nav>
+
+        <article class="reader-sheet">
+            <div class="reader-progress" aria-hidden="true">
+                <span id="reader-progress-bar"></span>
+            </div>
+
+            <header class="reader-head">
+                <div class="reader-head__top">
+                    <p class="kicker">// чтение</p>
+                    <span class="reader-head__no">No. {{ "%04d"|format(chapter.id) }}</span>
+                </div>
+                <h1 class="reader-title">{{ chapter.title }}</h1>
+                <p class="reader-byline">
+                    {{ chapter.manga_title }} <span aria-hidden="true">/</span> {{ chapter.manga_author }}
+                </p>
+                <div class="reader-meta">
+                    <span>Глава {{ chapter.chapter_number }} из {{ chapter_count }}</span>
+                    <span>{{ chapter.pages_count }} стр. в оригинале</span>
+                    {% if paragraphs %}
+                        <span>краткое содержание</span>
+                        <span>{{ reading_minutes }} мин чтения</span>
+                    {% endif %}
+                </div>
+            </header>
+
+            {% if paragraphs %}
+                <div class="reader-body" id="reader-body">
+                    {% for paragraph in paragraphs %}
+                        <p>{{ paragraph }}</p>
+                    {% endfor %}
+                </div>
+                <p class="reader-fin">конец главы</p>
+            {% else %}
+                <div class="reader-empty">
+                    <p class="kicker">// текст не загружен</p>
+                    <h2>Глава пока без текста</h2>
+                    <p>Для этой главы ещё не добавлен текст. Вернитесь к записи или откройте другую главу.</p>
+                </div>
+            {% endif %}
+
+            <nav class="reader-nav" aria-label="Навигация по главам">
+                {% if previous_chapter %}
+                    <a class="btn" href="{{ url_for('reader_page', chapter_id=previous_chapter.id) }}">
+                        ← Глава {{ previous_chapter.chapter_number }}
+                    </a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+
+                <a class="btn btn--ghost" href="{{ url_for('manga_page', manga_id=chapter.manga_id) }}">К записи</a>
+
+                {% if next_chapter %}
+                    <a class="btn btn--solid" href="{{ url_for('reader_page', chapter_id=next_chapter.id) }}">
+                        Глава {{ next_chapter.chapter_number }} →
+                    </a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+            </nav>
+        </article>
+
+        <p class="reader-footnote">
+            Открытие главы сохраняет её в прогрессе чтения. Текст — краткий пересказ;
+            официальный перевод подключается с разрешения правообладателя.
+        </p>
+    </div>
+</div>
+{% endblock %}
