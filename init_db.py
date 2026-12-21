@@ -30,7 +30,7 @@ CREATE TABLE users (
     created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
--- Каталог манги. rating хранит агрегированную оценку по шкале 1–5.
+-- Каталог манги. Средний рейтинг хранится в представлении manga_ratings.
 CREATE TABLE manga (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     title       TEXT    NOT NULL,
@@ -39,7 +39,6 @@ CREATE TABLE manga (
     year        INTEGER NOT NULL CHECK (year BETWEEN 1900 AND 2100),
     description TEXT    NOT NULL DEFAULT '',
     cover_url   TEXT    NOT NULL DEFAULT '',
-    rating      REAL    NOT NULL DEFAULT 0 CHECK (rating BETWEEN 0 AND 5),
     status      TEXT    NOT NULL DEFAULT 'ongoing'
                         CHECK (status IN ('ongoing', 'completed', 'hiatus')),
     created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
@@ -82,6 +81,15 @@ CREATE TABLE reviews (
     FOREIGN KEY (manga_id) REFERENCES manga (id) ON DELETE CASCADE
 );
 
+-- Вычисляемый рейтинг: агрегат по reviews, не хранится в manga (3НФ).
+CREATE VIEW manga_ratings AS
+SELECT m.id AS manga_id,
+       COALESCE(ROUND(AVG(r.rating), 2), 0) AS rating,
+       COUNT(r.id) AS reviews_count
+FROM manga m
+LEFT JOIN reviews r ON r.manga_id = m.id
+GROUP BY m.id;
+
 -- Индексы по внешним ключам для ускорения соединений и проверок каскадов.
 CREATE INDEX idx_chapters_manga  ON chapters (manga_id);
 CREATE INDEX idx_readings_user   ON readings (user_id);
@@ -94,6 +102,7 @@ CREATE INDEX idx_manga_genre ON manga (genre);
 """
 
 DROP_SQL = """
+DROP VIEW IF EXISTS manga_ratings;
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS readings;
 DROP TABLE IF EXISTS chapters;
@@ -121,7 +130,6 @@ MANGA = [
         "Тёмное фэнтези",
         1989,
         "История о наёмнике Гатсе, который ищет смысл жизни в мире, где люди и демоны живут рядом. Тёмное фэнтези, ставшее ориентиром для жанра.",
-        4.9,
         "ongoing",
     ),
     (
@@ -130,7 +138,6 @@ MANGA = [
         "Историческая драма",
         1998,
         "Художественная биография Миямото Мусаси — мастера меча, который проходит путь от безрассудного юноши до философа. Медитативная историческая драма.",
-        4.8,
         "hiatus",
     ),
     (
@@ -139,7 +146,6 @@ MANGA = [
         "Психологический триллер",
         1994,
         "Нейрохирург Кэндзо Тэнма спасает ребёнка и спустя годы обнаруживает, что его поступок связан с серией убийств. Напряжённый психологический триллер.",
-        4.9,
         "completed",
     ),
     (
@@ -148,7 +154,6 @@ MANGA = [
         "Историческое приключение",
         2005,
         "Сага о Торфинне, сыне воина, который пытается отомстить за отца и найти свой путь. История о войне, мести и духовном взрослении.",
-        4.8,
         "ongoing",
     ),
     (
@@ -157,7 +162,6 @@ MANGA = [
         "Экшен",
         2018,
         "Дэндзи мечтает о простой жизни, но становится обладателем силы бензопилы и попадает в мир охотников на демонов. Динамичный экшен с чёрным юмором.",
-        4.7,
         "ongoing",
     ),
     (
@@ -166,7 +170,6 @@ MANGA = [
         "Приключения",
         1997,
         "Монки Д. Луффи собирает команду и отправляется на поиски легендарного сокровища. Приключенческая эпопея о дружбе и свободе.",
-        4.8,
         "ongoing",
     ),
     (
@@ -175,7 +178,6 @@ MANGA = [
         "Сёнэн",
         1999,
         "Наруто Удзумаки мечтает стать Хокаге и добиться признания односельчан. История о взрослении, соперничестве и ответственности.",
-        4.5,
         "completed",
     ),
     (
@@ -184,7 +186,6 @@ MANGA = [
         "Сёнэн",
         2001,
         "Ичиго Куросаки получает силу синигами и берёт на себя защиту города от опасных духов. Боевая история о долге и выборе.",
-        4.4,
         "completed",
     ),
     (
@@ -193,7 +194,6 @@ MANGA = [
         "Тёмное фэнтези",
         2009,
         "Человечество живёт за стенами, скрываясь от титанов. Эрен Йегер и его друзья узнают, что мир устроен сложнее, чем казалось.",
-        4.8,
         "completed",
     ),
     (
@@ -202,7 +202,6 @@ MANGA = [
         "Психологический триллер",
         2003,
         "Школьник находит тетрадь, которая убивает любого, чьё имя в неё вписано. Интеллектуальное противостояние с детективом L.",
-        4.7,
         "completed",
     ),
     (
@@ -211,7 +210,6 @@ MANGA = [
         "Сёнэн",
         2001,
         "Братья Элрики ищут философский камень, чтобы вернуть потерянные тела. Приключения, алхимия и размышления о цене ошибок.",
-        4.9,
         "completed",
     ),
     (
@@ -220,7 +218,6 @@ MANGA = [
         "Научная фантастика",
         2009,
         "Окабэ Ринтаро обнаруживает способ отправлять сообщения в прошлое. Научная фантастика о времени, последствиях и ответственности.",
-        4.7,
         "completed",
     ),
     (
@@ -229,7 +226,6 @@ MANGA = [
         "Космический вестерн",
         1998,
         "Экипаж «Бибопа» колесит по Солнечной системе, охотясь за головами. Космический вестерн с джазом и меланхолией.",
-        4.6,
         "completed",
     ),
     (
@@ -238,7 +234,6 @@ MANGA = [
         "Меха",
         1994,
         "Синдзи Икари и другие пилоты сражаются с Ангелами, управляя биомеханическими Евангелионами. Психологическая драма о взрослении и одиночестве.",
-        4.7,
         "completed",
     ),
     (
@@ -247,7 +242,6 @@ MANGA = [
         "Киберпанк",
         1989,
         "Мотоко Кусанаги служит в спецподразделении, расследующем преступления в кибернетическом обществе. Киберпанк о природе личности.",
-        4.8,
         "completed",
     ),
     (
@@ -256,7 +250,6 @@ MANGA = [
         "Киберпанк",
         1982,
         "В Нэо-Токио, восстановленном после катастрофы, пробуждается опасная сила. Культовый киберпанк о власти и человеческой цене прогресса.",
-        4.8,
         "completed",
     ),
     (
@@ -265,7 +258,6 @@ MANGA = [
         "Психологический триллер",
         1999,
         "Кэндзи вспоминает детскую игру, которая начинает превращаться в реальные события. Многоплановая история о памяти, дружбе и предсказании.",
-        4.8,
         "completed",
     ),
     (
@@ -274,7 +266,6 @@ MANGA = [
         "Фэнтези",
         1982,
         "Принцесса Навсикая живёт в мире, отравленном загрязнением, и ищет способ примирить людей и природу. Экологическое фэнтези.",
-        4.7,
         "completed",
     ),
 ]
@@ -397,22 +388,14 @@ def init_db(path: str = DB_PATH) -> None:
 
         # Манга, обложки и главы.
         manga_ids = {}
-        for (
-            title,
-            author,
-            genre,
-            year,
-            description,
-            rating,
-            status,
-        ) in MANGA:
+        for title, author, genre, year, description, status in MANGA:
             cursor = connection.execute(
                 """
                 INSERT INTO manga
-                    (title, author, genre, year, description, cover_url, rating, status)
-                VALUES (?, ?, ?, ?, ?, '', ?, ?)
+                    (title, author, genre, year, description, cover_url, status)
+                VALUES (?, ?, ?, ?, ?, '', ?)
                 """,
-                (title, author, genre, year, description, rating, status),
+                (title, author, genre, year, description, status),
             )
             manga_id = cursor.lastrowid
             manga_ids[title] = manga_id
@@ -466,17 +449,7 @@ def init_db(path: str = DB_PATH) -> None:
                 (user_ids[username], manga_ids[title], rating, text),
             )
 
-        # Средний рейтинг тайтла приводится к средней оценке отзывов.
-        connection.execute(
-            """
-            UPDATE manga
-            SET rating = COALESCE(
-                (SELECT ROUND(AVG(rating), 2) FROM reviews
-                 WHERE reviews.manga_id = manga.id),
-                rating
-            )
-            """
-        )
+        # Средний рейтинг не хранится: его вычисляет представление manga_ratings.
         connection.commit()
 
         users_count = connection.execute("SELECT COUNT(*) FROM users").fetchone()[0]

@@ -1485,7 +1485,6 @@
             form.reset();
             clearFormErrors(form);
             setFormValue('id', '');
-            setFormValue('rating', '0');
             setFormValue('status', 'ongoing');
             $('#manga-dialog-title').textContent = 'Добавить мангу';
             dialog.showModal();
@@ -1501,7 +1500,6 @@
             setFormValue('author', item.author);
             setFormValue('genre', item.genre);
             setFormValue('year', item.year);
-            setFormValue('rating', item.rating);
             setFormValue('status', item.status);
             setFormValue('cover_url', item.cover_url || '');
             setFormValue('description', item.description || '');
@@ -1537,10 +1535,6 @@
                 errors.year = `Год должен быть в диапазоне 1900–${currentYear}`;
             }
 
-            if (!Number.isFinite(payload.rating) || payload.rating < 0 || payload.rating > 5) {
-                errors.rating = 'Рейтинг должен быть числом от 0 до 5';
-            }
-
             if (!['ongoing', 'completed', 'hiatus'].includes(payload.status)) {
                 errors.status = 'Выберите корректный статус';
             }
@@ -1570,7 +1564,6 @@
                 author: form.elements.author.value.trim(),
                 genre: form.elements.genre.value.trim(),
                 year: Number(form.elements.year.value),
-                rating: Number(form.elements.rating.value),
                 status: form.elements.status.value,
                 cover_url: form.elements.cover_url.value.trim(),
                 description: form.elements.description.value.trim(),

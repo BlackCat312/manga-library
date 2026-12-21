@@ -279,17 +279,6 @@ def to_int(value):
     return None
 
 
-def to_float(value):
-    """Преобразует значение в конечное вещественное число или None."""
-    if isinstance(value, bool):
-        return None
-    try:
-        result = float(value)
-    except (TypeError, ValueError):
-        return None
-    return result if math.isfinite(result) else None
-
-
 def to_bool(value):
     """Разбирает логическое значение из JSON или строки."""
     if isinstance(value, bool):
@@ -373,15 +362,6 @@ def validate_manga_payload(data, existing=None):
     elif year < 1900 or year > max_year:
         errors["year"] = f"Год должен быть в диапазоне 1900–{max_year}"
 
-    rating_raw = value_of("rating", 0.0)
-    rating = to_float(rating_raw)
-    if rating is None:
-        errors["rating"] = "Рейтинг должен быть числом от 0 до 5"
-    elif rating < 0 or rating > 5:
-        errors["rating"] = "Рейтинг должен быть числом от 0 до 5"
-    else:
-        rating = round(rating, 2)
-
     status = value_of("status", "ongoing")
     if not isinstance(status, str) or status not in STATUS_VALUES:
         errors["status"] = "Допустимые статусы: ongoing, completed, hiatus"
@@ -426,7 +406,6 @@ def validate_manga_payload(data, existing=None):
             "author": author,
             "genre": genre,
             "year": year,
-            "rating": rating,
             "status": status,
             "description": description,
             "cover_url": cover,
@@ -437,9 +416,11 @@ def validate_manga_payload(data, existing=None):
 
 MANGA_SELECT = """
     SELECT m.*,
+           COALESCE(mr.rating, 0) AS rating,
            (SELECT COUNT(*) FROM chapters c WHERE c.manga_id = m.id) AS chapters_count,
-           (SELECT COUNT(*) FROM reviews r WHERE r.manga_id = m.id) AS reviews_count
+           COALESCE(mr.reviews_count, 0) AS reviews_count
     FROM manga m
+    LEFT JOIN manga_ratings mr ON mr.manga_id = m.id
 """
 
 
@@ -501,7 +482,7 @@ def reading_rows(user_id: int):
     rows = get_db().execute(
         """
         SELECT m.id AS manga_id, m.title, m.author, m.genre, m.year,
-               m.cover_url, m.status, m.rating,
+               m.cover_url, m.status, COALESCE(mr.rating, 0) AS rating,
                rd.last_chapter, rd.is_favorite, rd.updated_at,
                (SELECT COUNT(*) FROM chapters c WHERE c.manga_id = m.id) AS chapters_count,
                (SELECT COALESCE(MAX(c.chapter_number), 0) FROM chapters c
@@ -511,6 +492,7 @@ def reading_rows(user_id: int):
                  LIMIT 1) AS last_chapter_title
         FROM readings rd
         JOIN manga m ON m.id = rd.manga_id
+        LEFT JOIN manga_ratings mr ON mr.manga_id = m.id
         WHERE rd.user_id = ?
         ORDER BY rd.updated_at DESC, rd.id DESC
         """,
@@ -822,10 +804,11 @@ def build_catalog_pdf() -> bytes:
     summary = db.execute(
         """
         SELECT COUNT(*) AS total_manga,
-               COUNT(DISTINCT author) AS authors_count,
-               COUNT(DISTINCT genre) AS genres_count,
-               ROUND(AVG(rating), 2) AS avg_rating
-        FROM manga
+               COUNT(DISTINCT m.author) AS authors_count,
+               COUNT(DISTINCT m.genre) AS genres_count,
+               ROUND(AVG(COALESCE(mr.rating, 0)), 2) AS avg_rating
+        FROM manga m
+        LEFT JOIN manga_ratings mr ON mr.manga_id = m.id
         """
     ).fetchone()
 
@@ -1046,7 +1029,13 @@ def _wrap_cover_title(title: str, width: int = 15):
 def cover_svg(manga_id: int):
     """Создаёт брейккор-обложку по данным манги в виде SVG."""
     row = get_db().execute(
-        "SELECT id, title, author, genre, rating FROM manga WHERE id = ?",
+        """
+        SELECT m.id, m.title, m.author, m.genre,
+               COALESCE(mr.rating, 0) AS rating
+        FROM manga m
+        LEFT JOIN manga_ratings mr ON mr.manga_id = m.id
+        WHERE m.id = ?
+        """,
         (manga_id,),
     ).fetchone()
     if row is None:
@@ -1465,7 +1454,7 @@ def api_manga_list():
         MANGA_SELECT
         + f"""
         {where_sql}
-        ORDER BY m.rating DESC, m.title COLLATE NOCASE ASC
+        ORDER BY COALESCE(mr.rating, 0) DESC, m.title COLLATE NOCASE ASC
         LIMIT ? OFFSET ?
         """,
         params + [per_page, offset],
@@ -1556,8 +1545,8 @@ def api_manga_create():
         cursor = db.execute(
             """
             INSERT INTO manga
-                (title, author, genre, year, description, cover_url, rating, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                (title, author, genre, year, description, cover_url, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 cleaned["title"],
@@ -1566,7 +1555,6 @@ def api_manga_create():
                 cleaned["year"],
                 cleaned["description"],
                 cleaned["cover_url"],
-                cleaned["rating"],
                 cleaned["status"],
             ),
         )
@@ -1613,7 +1601,7 @@ def api_manga_update(manga_id: int):
             """
             UPDATE manga
             SET title = ?, author = ?, genre = ?, year = ?, description = ?,
-                cover_url = ?, rating = ?, status = ?
+                cover_url = ?, status = ?
             WHERE id = ?
             """,
             (
@@ -1623,7 +1611,6 @@ def api_manga_update(manga_id: int):
                 cleaned["year"],
                 cleaned["description"],
                 cleaned["cover_url"],
-                cleaned["rating"],
                 cleaned["status"],
                 manga_id,
             ),
@@ -1799,7 +1786,7 @@ def api_readings_update():
 @app.post("/api/reviews")
 @api_login_required
 def api_review_create():
-    """Добавляет отзыв и пересчитывает средний рейтинг манги."""
+    """Добавляет отзыв; средний рейтинг вычисляется представлением."""
     data = request_data()
     if data is None:
         return api_errors({"json": "Ожидается корректный JSON-объект"}, 400)
@@ -1840,10 +1827,6 @@ def api_review_create():
             "SELECT ROUND(AVG(rating), 2) AS avg_rating FROM reviews WHERE manga_id = ?",
             (manga_id,),
         ).fetchone()["avg_rating"]
-        db.execute(
-            "UPDATE manga SET rating = ? WHERE id = ?",
-            (float(avg), manga_id),
-        )
         db.commit()
     except sqlite3.DatabaseError:
         db.rollback()
@@ -1881,19 +1864,22 @@ def api_stats():
     row = db.execute(
         """
         SELECT COUNT(*) AS total_manga,
-               ROUND(AVG(year), 1) AS avg_year,
-               MIN(year) AS min_year,
-               MAX(year) AS max_year,
-               COUNT(DISTINCT author) AS authors_count,
-               ROUND(AVG(rating), 2) AS avg_rating
-        FROM manga
+               ROUND(AVG(m.year), 1) AS avg_year,
+               MIN(m.year) AS min_year,
+               MAX(m.year) AS max_year,
+               COUNT(DISTINCT m.author) AS authors_count,
+               ROUND(AVG(COALESCE(mr.rating, 0)), 2) AS avg_rating
+        FROM manga m
+        LEFT JOIN manga_ratings mr ON mr.manga_id = m.id
         """
     ).fetchone()
     top = db.execute(
         """
-        SELECT id, title, author, genre, year, cover_url, rating, status
-        FROM manga
-        ORDER BY rating DESC, title COLLATE NOCASE ASC
+        SELECT m.id, m.title, m.author, m.genre, m.year, m.cover_url,
+               COALESCE(mr.rating, 0) AS rating, m.status
+        FROM manga m
+        LEFT JOIN manga_ratings mr ON mr.manga_id = m.id
+        ORDER BY COALESCE(mr.rating, 0) DESC, m.title COLLATE NOCASE ASC
         LIMIT 5
         """
     ).fetchall()

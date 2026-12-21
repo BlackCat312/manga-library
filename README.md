@@ -12,7 +12,8 @@ breakcore-кадр. Страница чтения оформлена как бу
 
 ## Документы для проверки
 
-- [Отчёт по учебной практике (PDF)](report/otchet.pdf) — 48 страниц, 15 рисунков, 9 таблиц, приложение «Сводка документов».
+- [Отчёт по учебной практике (PDF)](report/otchet.pdf) — 50 страниц, 15 рисунков, 9 таблиц, приложение «Сводка документов».
+- [ER-диаграмма базы данных (draw.io)](report/database.drawio) — 5 таблиц, 3НФ, представление `manga_ratings`.
 - [Сводка исходных и итоговых документов (PDF)](report/svodka-dokumentov.pdf).
 - [Редактируемая версия отчёта (DOCX)](report/otchet.docx).
 - [Скриншоты](screenshots/) — финальные экраны сайта.
@@ -31,7 +32,8 @@ breakcore-кадр. Страница чтения оформлена как бу
 ## Стек
 
 - Python 3, Flask 3, Flask-CORS, Gunicorn (в Docker-контейнере);
-- SQLite (`library.db`), 5 связанных таблиц, внешние ключи с `ON DELETE CASCADE`, индексы по FK;
+- SQLite (`library.db`), 5 связанных таблиц в 3НФ, внешние ключи с `ON DELETE CASCADE`, индексы по FK;
+- средний рейтинг не хранится в `manga`, а вычисляется представлением `manga_ratings` по отзывам;
 - HTML5, CSS3, Vanilla JavaScript (без фреймворков);
 - ReportLab — «Тираж» (PDF-каталог) и персональный «Лист читателя»;
 - пароли — PBKDF2-HMAC-SHA256 (120 000 итераций, случайная соль);
@@ -147,7 +149,7 @@ HTTPS (`MANGA_COOKIE_SECURE=1`) и ограничить `MANGA_CORS_ORIGINS`.
 
 ```text
 ├── app.py                     Flask, REST API, PDF, страница чтения и SVG-заглушки
-├── init_db.py                 DDL, индексы, демонстрационные данные
+├── init_db.py                 DDL, индексы, представление manga_ratings, данные
 ├── library.db                 база SQLite (создаётся init_db.py)
 ├── requirements.txt
 ├── Dockerfile                 образ Python 3.12 + Gunicorn + DejaVu
@@ -174,8 +176,8 @@ HTTPS (`MANGA_COOKIE_SECURE=1`) и ограничить `MANGA_CORS_ORIGINS`.
 │   ├── covers/                демонстрационные обложки
 │   └── chapters/              54 текста глав
 ├── design/                    этапы исследования и макеты
-├── tools/                     QA-скрипты и генератор текстов
-├── report/                    исходник и готовый отчёт
+├── tools/                     QA-скрипты, генератор текстов и ER-диаграммы
+├── report/                    исходник, database.drawio и готовый отчёт
 ├── screenshots/               скриншоты для отчёта
 └── README.md
 ```
@@ -198,7 +200,7 @@ HTTPS (`MANGA_COOKIE_SECURE=1`) и ограничить `MANGA_CORS_ORIGINS`.
 | DELETE | `/api/manga/<id>` | удаление манги (admin) |
 | POST | `/api/readings` | прогресс/закладки (`is_favorite`) |
 | GET | `/api/readings/my` | читательский список |
-| POST | `/api/reviews` | отзыв и пересчёт рейтинга |
+| POST | `/api/reviews` | отзыв; рейтинг вычисляется представлением |
 | GET | `/api/stats` | статистика и топ-5 |
 | GET | `/api/export/catalog.pdf` | «Тираж» — PDF-каталог |
 | GET | `/api/export/my-reading.pdf` | PDF «Лист читателя» (нужен вход) |
