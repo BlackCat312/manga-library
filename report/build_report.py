@@ -30,23 +30,19 @@ MD_OUT = ROOT / "report" / "otchet.md"
 PAGES_FILE = ROOT / "report" / "pages.json"
 
 TITLE_PAGE = [
-    ("Колледж мировой экономики и передовых технологий", False, 14),
-    ("(КМЭПТ)", False, 14),
-    ("", False, 14),
-    ("Специальность 09.02.07", False, 14),
-    ("«Информационные системы и программирование»", False, 14),
+    ("Автономная некоммерческая организация профессионального образования", True, 14),
+    ("«Колледж мировой экономики и передовых технологий»", True, 14),
     ("", False, 14),
     ("", False, 14),
-    ("ОТЧЁТ", True, 20),
-    ("по учебной практике УП.02.01", False, 14),
-    ("в рамках профессионального модуля ПМ.02", False, 14),
+    ("О Т Ч Ё Т", True, 14),
+    ("", False, 14),
+    ("о прохождении учебной (по профилю специальности) практики", True, 14),
+    ("УП.02.01 УЧЕБНАЯ ПРАКТИКА", False, 14),
+    ("", False, 14),
+    ("Информационная система «Онлайн-библиотека манги»", False, 14),
+    ("", False, 14),
+    ("в рамках освоения ПМ.02", False, 14),
     ("«Осуществление интеграции программных модулей»", False, 14),
-    ("", False, 14),
-    ("Тема: «Онлайн-библиотека манги»", True, 16),
-    ("", False, 14),
-    ("Объём практики: 3 недели (108 часов)", False, 14),
-    ("", False, 14),
-    ("", False, 14),
     ("", False, 14),
     ("", False, 14),
     ("", False, 14),
@@ -357,27 +353,35 @@ def add_title_page(document):
             set_run_font(run, "Times New Roman", size, bold=bold)
 
     details = [
-        "Выполнил: студент 3 курса",
-        "группы [_________] [Фамилия И.О.]",
-        "",
-        "Руководитель: [должность]",
-        "[Фамилия И.О.]",
-        "",
-        "Оценка: ______________",
+        ("Гобела Артем Романович, О-П 924/2", 14),
+        ("(ФИО, группа, подпись)", 12),
+        ("", 14),
+        ("Руководитель практики от предприятия", 14),
+        ("Ершов П.В., начальник отдела ИС и ПО", 14),
+        ("________________________________________", 14),
+        ("(ФИО, должность, подпись)", 12),
+        ("", 14),
+        ("Допущен к защите ______________________", 14),
+        ("(Дата)", 12),
+        ("Гладких Ю.П. __________________________", 14),
+        ("(ФИО, подпись)", 12),
+        ("", 14),
+        ("Оценка по практике ____________________", 14),
+        ("(ФИО, подпись, дата)", 12),
     ]
-    for line in details:
+    for line, size in details:
         paragraph = document.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        paragraph.paragraph_format.left_indent = Cm(8.4)
+        paragraph.paragraph_format.left_indent = Cm(5.7)
         paragraph.paragraph_format.first_line_indent = Cm(0)
         paragraph.paragraph_format.line_spacing = 1.15
         paragraph.paragraph_format.space_before = Pt(0)
         paragraph.paragraph_format.space_after = Pt(0)
         if line:
             run = paragraph.add_run(line)
-            set_run_font(run, "Times New Roman", 14)
+            set_run_font(run, "Times New Roman", size)
 
-    for text in ["", "", "Москва", "2026"]:
+    for text in ["", "Москва – 2026"]:
         paragraph = document.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.first_line_indent = Cm(0)
@@ -400,6 +404,8 @@ def add_toc(document, headings, pages):
         paragraph = document.add_paragraph(style="TOC Entry")
         if level == 2:
             paragraph.paragraph_format.left_indent = Cm(0.8)
+        elif level == 3:
+            paragraph.paragraph_format.left_indent = Cm(1.6)
         page = pages.get(normalize_for_search(text), "00")
         run = paragraph.add_run(text)
         set_run_font(run, "Times New Roman", 14, bold=(level == 1))
@@ -514,14 +520,16 @@ def collect_headings(blocks):
             headings.append((1, block[1]))
         elif block[0] == "h2":
             headings.append((2, block[1]))
+        elif block[0] == "h3":
+            headings.append((3, block[1]))
     return headings
 
 
 def build_docx(blocks, pages):
     document = setup_document()
-    document.core_properties.title = "Онлайн-библиотека манги — отчёт по учебной практике"
-    document.core_properties.author = "Студент КМЭПТ"
-    document.core_properties.last_modified_by = "Студент КМЭПТ"
+    document.core_properties.title = "Информационная система «Онлайн-библиотека манги» — отчёт по учебной практике"
+    document.core_properties.author = "Гобела Артем Романович"
+    document.core_properties.last_modified_by = "Гобела Артем Романович"
     document.core_properties.subject = "ПМ.02. Осуществление интеграции программных модулей"
     document.core_properties.keywords = "Flask, SQLite, ReportLab, манга, веб-приложение"
     document.core_properties.comments = ""
@@ -592,32 +600,36 @@ def build_docx(blocks, pages):
 
 def build_markdown(blocks, headings, pages):
     lines = []
-    lines.append("Колледж мировой экономики и передовых технологий (КМЭПТ)")
+    lines.append("Автономная некоммерческая организация профессионального образования")
     lines.append("")
-    lines.append("Специальность 09.02.07 «Информационные системы и программирование»")
+    lines.append("«Колледж мировой экономики и передовых технологий»")
     lines.append("")
-    lines.append("**ОТЧЁТ**")
+    lines.append("**О Т Ч Ё Т**")
     lines.append("")
-    lines.append("по учебной практике УП.02.01")
+    lines.append("**о прохождении учебной (по профилю специальности) практики**")
     lines.append("")
-    lines.append("в рамках профессионального модуля ПМ.02 «Осуществление интеграции программных модулей»")
+    lines.append("УП.02.01 УЧЕБНАЯ ПРАКТИКА")
     lines.append("")
-    lines.append("**Тема: «Онлайн-библиотека манги»**")
+    lines.append("Информационная система «Онлайн-библиотека манги»")
     lines.append("")
-    lines.append("Объём практики: 3 недели (108 часов)")
+    lines.append("в рамках освоения ПМ.02 «Осуществление интеграции программных модулей»")
     lines.append("")
-    lines.append("Выполнил: студент 3 курса, группа [_________], [Фамилия И.О.]")
+    lines.append("Гобела Артем Романович, О-П 924/2")
     lines.append("")
-    lines.append("Руководитель: [должность], [Фамилия И.О.]")
+    lines.append("Руководитель практики от предприятия: Ершов П.В., начальник отдела ИС и ПО")
     lines.append("")
-    lines.append("Москва, 2026")
+    lines.append("Допущен к защите: Гладких Ю.П.")
+    lines.append("")
+    lines.append("Оценка по практике: ____________________")
+    lines.append("")
+    lines.append("Москва – 2026")
     lines.append("")
     lines.append("---")
     lines.append("")
     lines.append("## СОДЕРЖАНИЕ")
     lines.append("")
     for level, text in headings:
-        prefix = "  " if level == 2 else ""
+        prefix = "  " if level == 2 else ("    " if level == 3 else "")
         lines.append(f"{prefix}- {text} — {pages.get(normalize_for_search(text), '00')}")
     lines.append("")
     lines.append("---")

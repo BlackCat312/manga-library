@@ -5,8 +5,8 @@ import path from "node:path";
 import process from "node:process";
 
 const edge = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-const port = 9335;
-const profile = path.join(process.cwd(), ".edge-final");
+const port = 9336;
+const profile = path.join(process.cwd(), ".edge-shots");
 const output = path.join(process.cwd(), "screenshots");
 await mkdir(profile, { recursive: true });
 await mkdir(output, { recursive: true });
@@ -184,6 +184,10 @@ try {
     await metrics(cdp, 500, 1420, true);
     await go(cdp, "http://127.0.0.1:5000/");
     await shot(cdp, "final-mobile-crop.png");
+
+    await metrics(cdp, 1440, 1000);
+    await go(cdp, "http://127.0.0.1:5000/manga/99999");
+    await shot(cdp, "final-error.png");
 
     if (version.webSocketDebuggerUrl) {
         const browserCdp = await connect(version.webSocketDebuggerUrl);

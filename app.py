@@ -652,7 +652,7 @@ def _pdf_styles():
             fontName=bold,
             fontSize=8.5,
             leading=10,
-            textColor=colors.HexColor("#ff00ff"),
+            textColor=colors.HexColor("#ff4238"),
             spaceAfter=2,
         ),
         "title": ParagraphStyle(
@@ -689,7 +689,7 @@ def _pdf_styles():
             fontName=bold,
             fontSize=8.5,
             leading=10,
-            textColor=colors.HexColor("#00ff41"),
+            textColor=colors.HexColor("#f1ebde"),
             alignment=TA_LEFT,
         ),
         "cell": ParagraphStyle(
@@ -715,7 +715,7 @@ def _pdf_styles():
             fontName=bold,
             fontSize=19,
             leading=21,
-            textColor=colors.HexColor("#00ff41"),
+            textColor=colors.HexColor("#ff4238"),
             alignment=TA_CENTER,
         ),
         "stat_label": ParagraphStyle(
@@ -737,17 +737,17 @@ def _draw_pdf_header_footer(canvas, doc, document_label: str) -> None:
     width, height = A4
     canvas.saveState()
 
-    # Верхняя чёрная полоса с кислотно-зелёной маркировкой.
+    # Верхняя чёрная полоса с красной маркировкой.
     canvas.setFillColor(colors.HexColor("#0a0a0a"))
     canvas.rect(0, height - 12 * mm, width, 12 * mm, fill=1, stroke=0)
-    canvas.setFillColor(colors.HexColor("#00ff41"))
+    canvas.setFillColor(colors.HexColor("#ff4238"))
     canvas.setFont(bold, 8)
     canvas.drawString(15 * mm, height - 7.6 * mm, "MANGA LIBRARY // ONLINE")
     canvas.setFillColor(colors.HexColor("#ffffff"))
     canvas.setFont(regular, 7)
     canvas.drawRightString(width - 15 * mm, height - 7.6 * mm, document_label)
 
-    canvas.setStrokeColor(colors.HexColor("#00ff41"))
+    canvas.setStrokeColor(colors.HexColor("#ff4238"))
     canvas.setLineWidth(0.7)
     canvas.line(15 * mm, 14 * mm, width - 15 * mm, 14 * mm)
 
@@ -771,10 +771,10 @@ def _pdf_table_style(header_bg: str = "#0a0a0a") -> TableStyle:
     return TableStyle(
         [
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(header_bg)),
-            ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#00ff41")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#f1ebde")),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#bdbdbd")),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f3f6f3")]),
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f3ede0")]),
             ("LEFTPADDING", (0, 0), (-1, -1), 4),
             ("RIGHTPADDING", (0, 0), (-1, -1), 4),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
@@ -792,7 +792,7 @@ def _make_stat_strip(values, styles) -> Table:
         TableStyle(
             [
                 ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0a0a0a")),
-                ("LINEBELOW", (0, 1), (-1, 1), 1.2, colors.HexColor("#00ff41")),
+                ("LINEBELOW", (0, 1), (-1, 1), 1.2, colors.HexColor("#ff4238")),
                 ("TOPPADDING", (0, 0), (-1, 0), 7),
                 ("BOTTOMPADDING", (0, 0), (-1, 0), 1),
                 ("TOPPADDING", (0, 1), (-1, 1), 1),
@@ -1053,10 +1053,10 @@ def cover_svg(manga_id: int):
         abort(404)
 
     palettes = [
-        ("#00ff41", "#ff00ff"),
-        ("#00ffff", "#00ff41"),
-        ("#ff00ff", "#00ffff"),
-        ("#00ff41", "#ff003c"),
+        ("#ff4238", "#61d7e4"),
+        ("#61d7e4", "#ff2e9a"),
+        ("#ff2e9a", "#e7d7a2"),
+        ("#e7d7a2", "#ff4238"),
     ]
     primary, secondary = palettes[int(row["id"]) % len(palettes)]
     title_lines = _wrap_cover_title(str(row["title"]))

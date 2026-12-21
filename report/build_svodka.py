@@ -118,8 +118,8 @@ def add_table(document, caption, headers, rows, widths):
 def build():
     document = Document()
     document.core_properties.title = "Сводка документов по учебной практике"
-    document.core_properties.author = "Студент КМЭПТ"
-    document.core_properties.last_modified_by = "Студент КМЭПТ"
+    document.core_properties.author = "Гобела Артем Романович"
+    document.core_properties.last_modified_by = "Гобела Артем Романович"
     document.core_properties.subject = "ПМ.02. Осуществление интеграции программных модулей"
     document.core_properties.comments = ""
     now = datetime.now()
