@@ -1,5 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
   Platform,
@@ -12,13 +13,31 @@ import {
 
 import FilterBar from './components/FilterBar';
 import MangaCard from './components/MangaCard';
+import MangaFormModal from './components/MangaFormModal';
 import initialData from './data.json';
 import { colors, fonts } from './theme';
 
-function Header({ total, completed }) {
+const STORAGE_KEY = 'practice:manga-shelf:v1';
+
+function Header({ total, completed, onAdd, saving }) {
   return (
     <View style={styles.header} testID="screen-header">
-      <Text style={styles.eyebrow}>MANGA SHELF / 01</Text>
+      <View style={styles.eyebrowRow}>
+        <Text style={styles.eyebrow}>MANGA SHELF / 01</Text>
+        <Pressable
+          testID="add-button"
+          accessibilityRole="button"
+          disabled={saving}
+          onPress={onAdd}
+          style={({ pressed }) => [
+            styles.addButton,
+            saving && styles.disabled,
+            pressed && styles.pressed,
+          ]}
+        >
+          <Text style={styles.addText}>＋ Добавить</Text>
+        </Pressable>
+      </View>
       <Text style={styles.heading}>МАНГА-ПОЛКА</Text>
       <Text style={styles.subtitle}>Личный список чтения</Text>
 
@@ -64,7 +83,7 @@ function EmptyList() {
     <EmptyState
       code="00"
       title="Список пуст"
-      message="Добавьте мангу в data.json — карточки появятся здесь."
+      message="Нажмите «+ Добавить», чтобы создать первую запись."
       testID="empty-state"
     />
   );
@@ -83,26 +102,59 @@ function NotFound({ onReset }) {
 }
 
 export default function App() {
+  const [data, setData] = useState(null);
+  const [loadError, setLoadError] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const [saving, setSaving] = useState(false);
+
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [status, setStatus] = useState('all');
   const [sortMode, setSortMode] = useState('original');
 
-  const total = initialData.length;
-  const completed = initialData.filter((item) => item.completed).length;
+  const [formVisible, setFormVisible] = useState(false);
+  const [formSession, setFormSession] = useState(0);
+  const [editingItem, setEditingItem] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadData() {
+      try {
+        const raw = await AsyncStorage.getItem(STORAGE_KEY);
+        const loaded = raw === null ? initialData : JSON.parse(raw);
+        if (!Array.isArray(loaded)) {
+          throw new Error('Некорректный формат данных');
+        }
+        if (active) setData(loaded);
+      } catch {
+        if (active) setLoadError('Не удалось загрузить данные.');
+      }
+    }
+
+    loadData();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const items = useMemo(() => data ?? [], [data]);
+  const total = items.length;
+  const completed = items.filter((item) => item.completed).length;
 
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(initialData.map((item) => item.subject)))
-      .sort((a, b) => a.localeCompare(b, 'ru'));
+    const unique = Array.from(new Set(items.map((item) => item.subject))).sort(
+      (a, b) => a.localeCompare(b, 'ru'),
+    );
     return [
       { value: 'all', label: 'Все категории' },
       ...unique.map((subject) => ({ value: subject, label: subject })),
     ];
-  }, []);
+  }, [items]);
 
   const visible = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    const filtered = initialData.filter((item) => {
+    const filtered = items.filter((item) => {
       if (
         normalizedQuery &&
         !item.title.toLowerCase().includes(normalizedQuery)
@@ -118,7 +170,8 @@ export default function App() {
     if (sortMode === 'original') return filtered;
 
     const sorted = [...filtered];
-    const compareTitle = (a, b) => a.title.localeCompare(b.title, 'ru', { sensitivity: 'base' });
+    const compareTitle = (a, b) =>
+      a.title.localeCompare(b.title, 'ru', { sensitivity: 'base' });
 
     if (sortMode === 'title-asc') {
       sorted.sort(compareTitle);
@@ -135,17 +188,92 @@ export default function App() {
     }
 
     return sorted;
-  }, [query, category, status, sortMode]);
+  }, [items, query, category, status, sortMode]);
 
-  const resetFilters = () => {
+  async function saveData(nextData) {
+    setSaving(true);
+    setSaveError('');
+
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
+      setData(nextData);
+      return true;
+    } catch {
+      setSaveError('Не удалось сохранить изменения. Попробуйте ещё раз.');
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function openAdd() {
+    if (saving) return;
+    setSaveError('');
+    setEditingItem(null);
+    setFormSession((session) => session + 1);
+    setFormVisible(true);
+  }
+
+  function openEdit(item) {
+    if (saving) return;
+    setSaveError('');
+    setEditingItem(item);
+    setFormSession((session) => session + 1);
+    setFormVisible(true);
+  }
+
+  function closeForm() {
+    if (saving) return;
+    setFormVisible(false);
+    setEditingItem(null);
+  }
+
+  async function handleFormSave(values) {
+    const nextId = items.reduce(
+      (max, item) => Math.max(max, Number(item.id) || 0),
+      0,
+    ) + 1;
+    const nextData = editingItem
+      ? items.map((item) =>
+          item.id === editingItem.id ? { ...item, ...values } : item,
+        )
+      : [...items, { id: nextId, ...values }];
+
+    const saved = await saveData(nextData);
+    if (saved) {
+      setFormVisible(false);
+      setEditingItem(null);
+    }
+    return saved;
+  }
+
+  async function handleDelete(item) {
+    const nextData = items.filter((candidate) => candidate.id !== item.id);
+    await saveData(nextData);
+  }
+
+  function resetFilters() {
     setQuery('');
     setCategory('all');
     setStatus('all');
     setSortMode('original');
-  };
+  }
+
+  if (data === null) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <StatusBar style="light" />
+        <View style={styles.loading}>
+          <Text testID="loading-state" style={styles.loadingText}>
+            {loadError || 'Загрузка данных…'}
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   const listEmpty =
-    initialData.length === 0 ? <EmptyList /> : <NotFound onReset={resetFilters} />;
+    items.length === 0 ? <EmptyList /> : <NotFound onReset={resetFilters} />;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -155,10 +283,22 @@ export default function App() {
           testID="manga-list"
           data={visible}
           keyExtractor={(item) => String(item.id)}
-          renderItem={({ item }) => <MangaCard item={item} />}
+          renderItem={({ item }) => (
+            <MangaCard
+              item={item}
+              disabled={saving}
+              onEdit={openEdit}
+              onDelete={handleDelete}
+            />
+          )}
           ListHeaderComponent={
             <>
-              <Header total={total} completed={completed} />
+              <Header
+                total={total}
+                completed={completed}
+                onAdd={openAdd}
+                saving={saving}
+              />
               <FilterBar
                 query={query}
                 onChangeQuery={setQuery}
@@ -173,17 +313,33 @@ export default function App() {
                 foundCount={visible.length}
                 totalCount={total}
               />
+              {saveError ? (
+                <Text testID="save-error" style={styles.saveError}>
+                  {saveError}
+                </Text>
+              ) : null}
             </>
           }
           ListEmptyComponent={listEmpty}
           ListFooterComponent={
-            <Text style={styles.footer}>data.json · локальные данные</Text>
+            <Text style={styles.footer}>AsyncStorage · локальные данные</Text>
           }
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
         />
       </View>
+
+      <MangaFormModal
+        key={formSession}
+        visible={formVisible}
+        item={editingItem}
+        defaultSubject={category !== 'all' ? category : ''}
+        onClose={closeForm}
+        onSave={handleFormSave}
+        saving={saving}
+        saveError={saveError}
+      />
     </SafeAreaView>
   );
 }
@@ -202,15 +358,46 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: Platform.OS === 'web' ? 26 : 10,
   },
+  loading: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  loadingText: {
+    color: colors.muted,
+    fontFamily: fonts.mono,
+    fontSize: 12,
+    textAlign: 'center',
+  },
   header: {
     paddingBottom: 12,
+  },
+  eyebrowRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 14,
   },
   eyebrow: {
     color: colors.red,
     fontFamily: fonts.mono,
     fontSize: 11,
     letterSpacing: 1.6,
-    marginBottom: 14,
+  },
+  addButton: {
+    borderColor: colors.red,
+    borderRadius: 2,
+    borderWidth: 1,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+  },
+  addText: {
+    color: colors.red,
+    fontFamily: fonts.mono,
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.4,
   },
   heading: {
     color: colors.text,
@@ -254,6 +441,13 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: 12,
+  },
+  saveError: {
+    color: colors.red,
+    fontFamily: fonts.body,
+    fontSize: 12,
+    lineHeight: 18,
+    marginBottom: 10,
   },
   footer: {
     color: colors.dim,
@@ -310,5 +504,11 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  disabled: {
+    opacity: 0.4,
   },
 });

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts } from '../theme';
 
@@ -14,7 +14,7 @@ const priorityLabels = {
   3: 'P3',
 };
 
-export default function MangaCard({ item }) {
+export default function MangaCard({ item, onEdit, onDelete, disabled }) {
   const accent = priorityColors[item.priority] || colors.dim;
   const priority = priorityLabels[item.priority] || `P${item.priority}`;
 
@@ -53,6 +53,35 @@ export default function MangaCard({ item }) {
             {item.completed ? '✓ ПРОЧИТАНО' : 'В ПЛАНАХ'}
           </Text>
         </View>
+      </View>
+
+      <View style={styles.actions}>
+        <Pressable
+          testID={`edit-${item.id}`}
+          accessibilityRole="button"
+          disabled={disabled}
+          onPress={() => onEdit(item)}
+          style={({ pressed }) => [
+            styles.actionButton,
+            disabled && styles.actionDisabled,
+            pressed && styles.actionPressed,
+          ]}
+        >
+          <Text style={styles.actionText}>Изменить</Text>
+        </Pressable>
+        <Pressable
+          testID={`delete-${item.id}`}
+          accessibilityRole="button"
+          disabled={disabled}
+          onPress={() => onDelete(item)}
+          style={({ pressed }) => [
+            styles.actionButton,
+            disabled && styles.actionDisabled,
+            pressed && styles.actionPressed,
+          ]}
+        >
+          <Text style={styles.deleteText}>Удалить</Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -141,5 +170,33 @@ const styles = StyleSheet.create({
   },
   statusTextPlanned: {
     color: colors.muted,
+  },
+  actions: {
+    borderColor: colors.border,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    marginTop: 12,
+    paddingTop: 9,
+  },
+  actionButton: {
+    marginRight: 18,
+  },
+  actionPressed: {
+    opacity: 0.6,
+  },
+  actionDisabled: {
+    opacity: 0.35,
+  },
+  actionText: {
+    color: colors.cyan,
+    fontFamily: fonts.mono,
+    fontSize: 10,
+    letterSpacing: 0.4,
+  },
+  deleteText: {
+    color: colors.red,
+    fontFamily: fonts.mono,
+    fontSize: 10,
+    letterSpacing: 0.4,
   },
 });
