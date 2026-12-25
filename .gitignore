@@ -10,7 +10,7 @@ vendor_wheels/
 .pkg*/
 .idea/
 .vscode/
-node_modules/
+/node_modules/
 edge-profile*/
 .edge-*/
 .edge-*

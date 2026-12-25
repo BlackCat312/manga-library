@@ -102,6 +102,20 @@
 
 ## Запуск
 
+### Быстрый просмотр без Node.js
+
+В корне проекта:
+
+- Windows: двойной щелчок `start-mobile.bat`;
+- macOS/Linux: `bash start-mobile.sh`.
+
+Запускается готовая сборка `mobile/dist` на локальном Python-сервере и
+открывается браузер. Это Expo Web-версия React Native-приложения; Node.js,
+npm и интернет для просмотра не нужны. Для проверки свайпа нужно приложение
+на телефоне или Android/iOS-эмуляторе.
+
+### Из исходников
+
 Нужен Node.js 20+.
 
 ```bash
@@ -109,6 +123,14 @@ cd mobile
 npm install
 npm run web
 ```
+
+Полная сборка статической версии:
+
+```bash
+npm run export:web
+```
+
+Она обновляет `mobile/dist`, который затем отдаёт `start_mobile.py`.
 
 Для Android/iOS используется Expo:
 
@@ -142,6 +164,7 @@ mobile/
 ├── data.json                18 записей: поля id, title, subject, priority, estimatedHours, completed
 ├── theme.js                 цвета и шрифты
 ├── scripts/validate-data.js проверка JSON
+├── dist/                    готовая Expo Web-сборка для start_mobile.py
 └── assets/                  иконки Expo
 ```
 
