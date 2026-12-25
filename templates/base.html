@@ -29,6 +29,7 @@
         <nav class="nav" aria-label="Основная навигация">
             <a href="{{ url_for('index_page') }}"{% if active_page in ['catalog', 'manga', 'reader'] %} class="is-active" aria-current="page"{% endif %}>Каталог</a>
             <a href="{{ url_for('index_page') }}#tirazh">Тираж</a>
+            <a href="{{ url_for('mobile_page') }}">Приложение</a>
             {% if current_user %}
                 {% if current_user.role == 'admin' %}
                     <a href="{{ url_for('admin_page') }}"{% if active_page == 'admin' %} class="is-active" aria-current="page"{% endif %}>Админка</a>

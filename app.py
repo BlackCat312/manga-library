@@ -34,6 +34,7 @@ from flask import (
     render_template,
     request,
     send_file,
+    send_from_directory,
     session,
     url_for,
 )
@@ -60,6 +61,7 @@ from reportlab.platypus import (
 # ---------------------------------------------------------------------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MOBILE_DIST = os.path.join(BASE_DIR, "mobile", "dist")
 DB_PATH = os.environ.get("MANGA_DB_PATH", os.path.join(BASE_DIR, "library.db"))
 
 app = Flask(__name__)
@@ -1146,6 +1148,37 @@ def add_security_headers(response):
 def index_page():
     """Главная страница: каталог, поиск, фильтр и пагинация."""
     return render_template("index.html", active_page="catalog")
+
+
+@app.get("/mobile")
+@app.get("/mobile/")
+def mobile_page():
+    """Отдаёт собранную Expo Web-версию мобильного приложения."""
+    if not os.path.isfile(os.path.join(MOBILE_DIST, "index.html")):
+        abort(404)
+    return send_from_directory(MOBILE_DIST, "index.html")
+
+
+@app.get("/_expo/<path:filename>")
+def mobile_expo(filename: str):
+    """Статика Expo Web-сборки (JS, ассеты)."""
+    return send_from_directory(os.path.join(MOBILE_DIST, "_expo"), filename)
+
+
+@app.get("/assets/<path:filename>")
+def mobile_assets(filename: str):
+    """Иконки и ассеты React Navigation из Expo Web-сборки."""
+    return send_from_directory(os.path.join(MOBILE_DIST, "assets"), filename)
+
+
+@app.get("/favicon.ico")
+def mobile_favicon():
+    return send_from_directory(MOBILE_DIST, "favicon.ico")
+
+
+@app.get("/metadata.json")
+def mobile_metadata():
+    return send_from_directory(MOBILE_DIST, "metadata.json")
 
 
 @app.route("/manga/<int:manga_id>")
