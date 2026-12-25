@@ -89,6 +89,8 @@ try {
     const cdp = await connect(target.webSocketDebuggerUrl);
     await cdp.send("Page.enable");
     await cdp.send("Runtime.enable");
+    await cdp.send("Network.enable");
+    await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
     await cdp.send("Emulation.setDeviceMetricsOverride", {
         width: 390,
         height: 844,
