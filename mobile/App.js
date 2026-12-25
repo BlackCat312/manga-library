@@ -18,6 +18,7 @@ import ReaderScreen from './ReaderScreen';
 import { colors, fonts } from './theme';
 import useAuth from './useAuth';
 import useBooks from './useBooks';
+import Wallpaper from './Wallpaper';
 
 const Stack = createStackNavigator();
 
@@ -40,24 +41,26 @@ export default function App() {
 
   if (books === null) {
     return (
-      <SafeAreaView style={styles.loadingScreen}>
-        <StatusBar style="light" />
-        <View style={styles.loadingBox}>
-          <Text testID="loading-state" style={styles.loadingText}>
-            {loadError || 'Загрузка списка…'}
-          </Text>
-          {loadError ? (
-            <Pressable
-              testID="retry-load"
-              accessibilityRole="button"
-              onPress={retryLoad}
-              style={styles.retryButton}
-            >
-              <Text style={styles.retryText}>Повторить</Text>
-            </Pressable>
-          ) : null}
-        </View>
-      </SafeAreaView>
+      <Wallpaper>
+        <SafeAreaView style={styles.loadingScreen}>
+          <StatusBar style="light" />
+          <View style={styles.loadingBox}>
+            <Text testID="loading-state" style={styles.loadingText}>
+              {loadError || 'Загрузка списка…'}
+            </Text>
+            {loadError ? (
+              <Pressable
+                testID="retry-load"
+                accessibilityRole="button"
+                onPress={retryLoad}
+                style={styles.retryButton}
+              >
+                <Text style={styles.retryText}>Повторить</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        </SafeAreaView>
+      </Wallpaper>
     );
   }
 
@@ -89,16 +92,18 @@ export default function App() {
           >
             <Stack.Screen name="Home" options={{ headerShown: false }}>
               {(props) => (
-                <HomeScreen
-                  {...props}
-                  books={books}
-                  saveBooks={saveBooks}
-                  saving={saving}
-                  saveError={saveError}
-                  user={auth.user}
-                  authLoading={auth.loading}
-                  auth={auth}
-                />
+                <Wallpaper>
+                  <HomeScreen
+                    {...props}
+                    books={books}
+                    saveBooks={saveBooks}
+                    saving={saving}
+                    saveError={saveError}
+                    user={auth.user}
+                    authLoading={auth.loading}
+                    auth={auth}
+                  />
+                </Wallpaper>
               )}
             </Stack.Screen>
             <Stack.Screen
@@ -111,13 +116,15 @@ export default function App() {
               }}
             >
               {(props) => (
-                <DetailsScreen
-                  {...props}
-                  books={books}
-                  onSave={updateBook}
-                  saving={saving}
-                  saveError={saveError}
-                />
+                <Wallpaper>
+                  <DetailsScreen
+                    {...props}
+                    books={books}
+                    onSave={updateBook}
+                    saving={saving}
+                    saveError={saveError}
+                  />
+                </Wallpaper>
               )}
             </Stack.Screen>
             <Stack.Screen
@@ -125,7 +132,9 @@ export default function App() {
               options={{ title: 'Вход', headerBackTitle: 'Назад' }}
             >
               {(props) => (
-                <AuthScreen {...props} auth={auth} mode="login" />
+                <Wallpaper>
+                  <AuthScreen {...props} auth={auth} mode="login" />
+                </Wallpaper>
               )}
             </Stack.Screen>
             <Stack.Screen
@@ -133,38 +142,60 @@ export default function App() {
               options={{ title: 'Регистрация', headerBackTitle: 'Назад' }}
             >
               {(props) => (
-                <AuthScreen {...props} auth={auth} mode="register" />
+                <Wallpaper>
+                  <AuthScreen {...props} auth={auth} mode="register" />
+                </Wallpaper>
               )}
             </Stack.Screen>
             <Stack.Screen
               name="Profile"
               options={{ title: 'Профиль', headerBackTitle: 'Назад' }}
             >
-              {(props) => <ProfileScreen {...props} auth={auth} />}
+              {(props) => (
+                <Wallpaper>
+                  <ProfileScreen {...props} auth={auth} />
+                </Wallpaper>
+              )}
             </Stack.Screen>
             <Stack.Screen
               name="Catalog"
               options={{ title: 'Каталог', headerBackTitle: 'Назад' }}
             >
-              {(props) => <CatalogScreen {...props} />}
+              {(props) => (
+                <Wallpaper>
+                  <CatalogScreen {...props} />
+                </Wallpaper>
+              )}
             </Stack.Screen>
             <Stack.Screen
               name="Manga"
               options={{ title: 'Тайтл', headerBackTitle: 'Назад' }}
             >
-              {(props) => <MangaScreen {...props} user={auth.user} />}
+              {(props) => (
+                <Wallpaper>
+                  <MangaScreen {...props} user={auth.user} />
+                </Wallpaper>
+              )}
             </Stack.Screen>
             <Stack.Screen
               name="Reader"
               options={{ title: 'Чтение', headerBackTitle: 'Назад' }}
             >
-              {(props) => <ReaderScreen {...props} user={auth.user} />}
+              {(props) => (
+                <Wallpaper>
+                  <ReaderScreen {...props} user={auth.user} />
+                </Wallpaper>
+              )}
             </Stack.Screen>
             <Stack.Screen
               name="Admin"
               options={{ title: 'Админка', headerBackTitle: 'Назад' }}
             >
-              {(props) => <AdminScreen {...props} user={auth.user} />}
+              {(props) => (
+                <Wallpaper>
+                  <AdminScreen {...props} user={auth.user} />
+                </Wallpaper>
+              )}
             </Stack.Screen>
           </Stack.Navigator>
         </NavigationContainer>
@@ -178,7 +209,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   loadingScreen: {
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   loadingBox: {

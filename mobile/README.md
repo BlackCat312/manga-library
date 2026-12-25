@@ -205,6 +205,7 @@ mobile/
 ├── AdminScreen.js           управление каталогом для роли admin
 ├── api.js                   HTTP-клиент, токен и адрес сайта
 ├── useAuth.js               загрузка/вход/регистрация/выход
+├── Wallpaper.js             обои всех экранов: cover, затемнение и лёгкое размытие
 ├── useBooks.js              локальная полка, AsyncStorage, loadError, retryLoad, saveBooks
 ├── components/AdminMangaFormModal.js форма манги для админки
 ├── components/FilterBar.js  поиск, категория, статус, сортировка и сброс
@@ -214,7 +215,7 @@ mobile/
 ├── theme.js                 цвета и шрифты
 ├── scripts/validate-data.js проверка JSON
 ├── dist/                    готовая Expo Web-сборка для start_mobile.py
-└── assets/                  иконки Expo
+└── assets/                  иконки Expo и wallpaper.jpg (обои приложения)
 ```
 
 ## Соответствие структуре задания
@@ -242,3 +243,11 @@ mobile/
 Для сайтовых разделов `App.js` получает состояние из `useAuth`, а экраны
 используют `apiRequest` и `api.js`. Токен и адрес API сохраняются отдельно;
 выход из приложения очищает токен, но не удаляет локальную «Манга-полку».
+
+## Обои приложения
+
+Загруженная картинка лежит в `assets/wallpaper.jpg` и подключается через
+`Wallpaper.js` на всех экранах. Используется `resizeMode="cover"`, поэтому
+изображение не растягивается; поверх него наложено затемнение и лёгкое
+размытие, чтобы текст, кнопки и карточки каталога оставались читаемыми.
+Файл попадает в `mobile/dist` при `npm run export:web`.

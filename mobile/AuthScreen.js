@@ -241,7 +241,7 @@ export default function AuthScreen({ navigation, auth, mode = 'login' }) {
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   content: {

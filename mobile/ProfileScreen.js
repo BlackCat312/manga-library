@@ -227,7 +227,7 @@ export default function ProfileScreen({ navigation, auth }) {
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   content: {
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   },
   empty: {
     alignItems: 'center',
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 28,

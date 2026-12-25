@@ -178,7 +178,7 @@ export default function ReaderScreen({ navigation, route, user }) {
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   content: {
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   center: {
     alignItems: 'center',
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 28,

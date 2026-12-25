@@ -248,7 +248,7 @@ function DetailsForm({ book, navigation, onSave, saving, saveError }) {
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flex: 1,
   },
   content: {
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     paddingTop: 20,
   },
   notFound: {
-    backgroundColor: colors.background,
+    backgroundColor: 'transparent',
     flexGrow: 1,
     padding: 24,
   },
