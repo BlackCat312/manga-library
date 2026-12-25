@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 const PRIORITIES = [1, 2, 3];
 
@@ -21,11 +22,16 @@ export default function DetailsScreen({
   saving,
   saveError,
 }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const book = books.find((item) => item.id === route.params?.id);
 
   if (!book) {
     return (
-      <ScrollView contentContainerStyle={styles.notFound}>
+      <ScrollView
+        contentContainerStyle={styles.notFound}
+        onScroll={onWallpaperScroll}
+        scrollEventThrottle={16}
+      >
         <Text style={styles.notFoundText}>Запись не найдена.</Text>
         <Pressable
           testID="details-back"
@@ -52,6 +58,7 @@ export default function DetailsScreen({
 }
 
 function DetailsForm({ book, navigation, onSave, saving, saveError }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const [title, setTitle] = useState(book.title);
   const [subject, setSubject] = useState(book.subject);
   const [priority, setPriority] = useState(book.priority);
@@ -97,6 +104,8 @@ function DetailsForm({ book, navigation, onSave, saving, saveError }) {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
+      onScroll={onWallpaperScroll}
+      scrollEventThrottle={16}
     >
       <Text style={styles.eyebrow}>RECORD / No. {String(book.id).padStart(2, '0')}</Text>
       <Text testID="details-title" style={styles.heading}>

@@ -11,8 +11,10 @@ import {
 } from 'react-native';
 
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 export default function AuthScreen({ navigation, auth, mode = 'login' }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -78,6 +80,8 @@ export default function AuthScreen({ navigation, auth, mode = 'login' }) {
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
+        onScroll={onWallpaperScroll}
+        scrollEventThrottle={16}
       >
         <Text style={styles.eyebrow}>MANGA LIBRARY / ACCOUNT</Text>
         <Text style={styles.heading}>

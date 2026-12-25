@@ -9,6 +9,7 @@ import {
 
 import { apiRequest, firstError } from './api';
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 const ROLE_LABELS = {
   admin: 'Администратор',
@@ -23,6 +24,7 @@ function formatDate(value) {
 }
 
 export default function ProfileScreen({ navigation, auth }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const { user } = auth;
   const [readings, setReadings] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -111,6 +113,8 @@ export default function ProfileScreen({ navigation, auth }) {
       style={styles.screen}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
+      onScroll={onWallpaperScroll}
+      scrollEventThrottle={16}
     >
       <Text style={styles.eyebrow}>ACCOUNT / {ROLE_LABELS[user.role] || user.role}</Text>
       <Text testID="profile-username" style={styles.username}>

@@ -9,8 +9,10 @@ import {
 
 import { apiRequest, firstError } from './api';
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 export default function ReaderScreen({ navigation, route, user }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const chapterId = route.params?.id;
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -103,6 +105,8 @@ export default function ReaderScreen({ navigation, route, user }) {
       style={styles.screen}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
+      onScroll={onWallpaperScroll}
+      scrollEventThrottle={16}
     >
       <Text style={styles.eyebrow}>
         {String(chapter.manga_title || route.params?.mangaTitle || '').toUpperCase()}

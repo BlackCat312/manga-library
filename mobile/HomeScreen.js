@@ -13,6 +13,7 @@ import FilterBar from './components/FilterBar';
 import MangaCard from './components/MangaCard';
 import MangaFormModal from './components/MangaFormModal';
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 function Header({ total, completed, onAdd, saving }) {
   return (
@@ -222,6 +223,7 @@ export default function HomeScreen({
   const [formVisible, setFormVisible] = useState(false);
   const [formSession, setFormSession] = useState(0);
   const [accountBusy, setAccountBusy] = useState(false);
+  const onWallpaperScroll = useWallpaperScroll();
   const webViewportHeight =
     Platform.OS === 'web' && typeof window !== 'undefined'
       ? window.innerHeight
@@ -350,6 +352,8 @@ export default function HomeScreen({
         <FlatList
           testID="manga-list"
           style={styles.list}
+          onScroll={onWallpaperScroll}
+          scrollEventThrottle={16}
           data={visible}
           keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (

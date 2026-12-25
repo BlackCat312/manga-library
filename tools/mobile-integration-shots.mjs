@@ -194,6 +194,78 @@ try {
     assert.equal(await evaluate(cdp, `Boolean(document.querySelector('[data-testid="account-admin"]'))`), false);
     await shot(cdp, "integration-home-guest.png");
 
+    const wallpaperScroll = await evaluate(cdp, `(() => {
+        const list = [...document.querySelectorAll('*')]
+            .filter((element) => element.scrollHeight > element.clientHeight + 10)
+            .sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0];
+        if (!list) return { error: 'no-scroller' };
+        const image = [...document.querySelectorAll('*')].find((element) => {
+            const style = getComputedStyle(element);
+            return (element.src || '').includes('wallpaper') || style.backgroundImage.includes('wallpaper');
+        });
+        list.scrollTop = 500;
+        return {
+            listTestId: list.getAttribute('data-testid'),
+            scrollTop: list.scrollTop,
+            imageTag: image ? image.tagName : null,
+            imageTransform: image ? getComputedStyle(image).transform : null,
+            parentTransform: image && image.parentElement
+                ? getComputedStyle(image.parentElement).transform
+                : null,
+            grandparentTransform: image && image.parentElement?.parentElement
+                ? getComputedStyle(image.parentElement.parentElement).transform
+                : null,
+        };
+    })()`);
+    console.log("wallpaper-scroll", JSON.stringify(wallpaperScroll));
+    await sleep(500);
+    const transformAfterScroll = await evaluate(cdp, `(() => {
+        const image = [...document.querySelectorAll('*')].find((element) => {
+            const style = getComputedStyle(element);
+            return (element.src || '').includes('wallpaper') || style.backgroundImage.includes('wallpaper');
+        });
+        return image
+            ? {
+                transform: getComputedStyle(image).transform,
+                parentTransform: image.parentElement ? getComputedStyle(image.parentElement).transform : null,
+            }
+            : null;
+    })()`);
+    console.log("wallpaper-mid", JSON.stringify(transformAfterScroll));
+    await shot(cdp, "integration-wallpaper-scrolled.png");
+    await evaluate(cdp, `(() => {
+        const list = [...document.querySelectorAll('*')]
+            .filter((element) => element.scrollHeight > element.clientHeight + 10)
+            .sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0];
+        if (list) list.scrollTop = 2500;
+    })()`);
+    await sleep(500);
+    const transformAtEnd = await evaluate(cdp, `(() => {
+        const image = [...document.querySelectorAll('*')].find((element) => {
+            const style = getComputedStyle(element);
+            return (element.src || '').includes('wallpaper') || style.backgroundImage.includes('wallpaper');
+        });
+        const list = [...document.querySelectorAll('*')]
+            .filter((element) => element.scrollHeight > element.clientHeight + 10)
+            .sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0];
+        return {
+            transform: image ? getComputedStyle(image).transform : null,
+            parentTransform: image && image.parentElement
+                ? getComputedStyle(image.parentElement).transform
+                : null,
+            scrollTop: list ? list.scrollTop : null,
+        };
+    })()`);
+    console.log("wallpaper-end", JSON.stringify(transformAtEnd));
+    await shot(cdp, "integration-wallpaper-end.png");
+    await evaluate(cdp, `(() => {
+        const list = [...document.querySelectorAll('*')]
+            .filter((element) => element.scrollHeight > element.clientHeight + 10)
+            .sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight))[0];
+        if (list) list.scrollTop = 0;
+    })()`);
+    await sleep(350);
+
     // 1. Регистрация обычного пользователя.
     await click(cdp, "account-register");
     await waitFor(cdp, `document.querySelector('[data-testid="auth-email"]')`, "отдельное окно регистрации");

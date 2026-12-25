@@ -10,8 +10,10 @@ import {
 import AdminMangaFormModal from './components/AdminMangaFormModal';
 import { apiRequest, firstError } from './api';
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 export default function AdminScreen({ user }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -120,6 +122,8 @@ export default function AdminScreen({ user }) {
     <View style={styles.screen}>
       <FlatList
         data={items}
+        onScroll={onWallpaperScroll}
+        scrollEventThrottle={16}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}

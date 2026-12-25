@@ -12,8 +12,10 @@ import {
 
 import { apiRequest, assetUrl, firstError } from './api';
 import { colors, fonts } from './theme';
+import { useWallpaperScroll } from './Wallpaper';
 
 export default function CatalogScreen({ navigation }) {
+  const onWallpaperScroll = useWallpaperScroll();
   const [items, setItems] = useState([]);
   const [genres, setGenres] = useState([]);
   const [query, setQuery] = useState('');
@@ -65,6 +67,8 @@ export default function CatalogScreen({ navigation }) {
     <FlatList
       style={styles.screen}
       data={filtered}
+      onScroll={onWallpaperScroll}
+      scrollEventThrottle={16}
       keyExtractor={(item) => String(item.id)}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
