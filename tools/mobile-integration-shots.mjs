@@ -195,9 +195,8 @@ try {
     await shot(cdp, "integration-home-guest.png");
 
     // 1. Регистрация обычного пользователя.
-    await click(cdp, "account-login");
-    await waitFor(cdp, `document.querySelector('[data-testid="auth-mode-register"]')`, "форма входа");
-    await click(cdp, "auth-mode-register");
+    await click(cdp, "account-register");
+    await waitFor(cdp, `document.querySelector('[data-testid="auth-email"]')`, "отдельное окно регистрации");
     await setText(cdp, "auth-username", QA_USER);
     await setText(cdp, "auth-email", QA_EMAIL);
     await setText(cdp, "auth-password", QA_PASSWORD);

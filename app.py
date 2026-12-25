@@ -1156,7 +1156,9 @@ def mobile_page():
     """Отдаёт собранную Expo Web-версию мобильного приложения."""
     if not os.path.isfile(os.path.join(MOBILE_DIST, "index.html")):
         abort(404)
-    return send_from_directory(MOBILE_DIST, "index.html")
+    response = send_from_directory(MOBILE_DIST, "index.html")
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.get("/_expo/<path:filename>")

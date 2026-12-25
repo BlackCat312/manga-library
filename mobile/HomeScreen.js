@@ -91,13 +91,23 @@ function AccountBar({ user, authLoading, navigation }) {
         <Pressable
           testID={user ? 'account-profile' : 'account-login'}
           accessibilityRole="button"
-          onPress={() => navigation.navigate(user ? 'Profile' : 'Auth')}
+          onPress={() => navigation.navigate(user ? 'Profile' : 'Login')}
           style={styles.accountButton}
         >
           <Text style={styles.accountButtonText}>
             {user ? 'Профиль' : 'Войти'}
           </Text>
         </Pressable>
+        {!user ? (
+          <Pressable
+            testID="account-register"
+            accessibilityRole="button"
+            onPress={() => navigation.navigate('Register')}
+            style={styles.accountButton}
+          >
+            <Text style={styles.accountButtonText}>Регистрация</Text>
+          </Pressable>
+        ) : null}
         {isAdmin ? (
           <Pressable
             testID="account-admin"
@@ -305,6 +315,20 @@ export default function HomeScreen({
                 authLoading={authLoading}
                 navigation={navigation}
               />
+              <Pressable
+                testID="home-read"
+                accessibilityRole="button"
+                onPress={() => navigation.navigate('Catalog')}
+                style={({ pressed }) => [
+                  styles.readButton,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text style={styles.readButtonText}>ЧИТАТЬ МАНГУ →</Text>
+                <Text style={styles.readButtonHint}>
+                  каталог сайта: главы, отзывы, прогресс
+                </Text>
+              </Pressable>
               <FilterBar
                 query={query}
                 onChangeQuery={setQuery}
@@ -429,6 +453,27 @@ const styles = StyleSheet.create({
     fontFamily: fonts.mono,
     fontSize: 8,
     fontWeight: '700',
+  },
+  readButton: {
+    alignItems: 'center',
+    backgroundColor: colors.paper,
+    marginBottom: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  readButtonText: {
+    color: colors.ink,
+    fontFamily: fonts.mono,
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.6,
+  },
+  readButtonHint: {
+    color: colors.ink,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+    marginTop: 4,
+    opacity: 0.65,
   },
   eyebrowRow: {
     alignItems: 'center',

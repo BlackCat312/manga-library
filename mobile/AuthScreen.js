@@ -12,8 +12,7 @@ import {
 
 import { colors, fonts } from './theme';
 
-export default function AuthScreen({ navigation, auth }) {
-  const [mode, setMode] = useState('login');
+export default function AuthScreen({ navigation, auth, mode = 'login' }) {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,9 +24,9 @@ export default function AuthScreen({ navigation, auth }) {
   const isLogin = mode === 'login';
 
   function switchMode(nextMode) {
-    setMode(nextMode);
     setLocalError('');
     auth.clearAuthError();
+    navigation.navigate(nextMode === 'login' ? 'Login' : 'Register');
   }
 
   async function applyServer() {
@@ -64,7 +63,10 @@ export default function AuthScreen({ navigation, auth }) {
     setSubmitting(false);
 
     if (ok) {
-      navigation.replace('Profile');
+      navigation.reset({
+        index: 1,
+        routes: [{ name: 'Home' }, { name: 'Profile' }],
+      });
     }
   }
 
@@ -94,33 +96,6 @@ export default function AuthScreen({ navigation, auth }) {
             </Text>
           </View>
         ) : null}
-
-        <View style={styles.modeRow}>
-          <Pressable
-            testID="auth-mode-login"
-            accessibilityRole="button"
-            onPress={() => switchMode('login')}
-            style={[styles.modeButton, isLogin && styles.modeButtonActive]}
-          >
-            <Text
-              style={[styles.modeText, isLogin && styles.modeTextActive]}
-            >
-              Вход
-            </Text>
-          </Pressable>
-          <Pressable
-            testID="auth-mode-register"
-            accessibilityRole="button"
-            onPress={() => switchMode('register')}
-            style={[styles.modeButton, !isLogin && styles.modeButtonActive]}
-          >
-            <Text
-              style={[styles.modeText, !isLogin && styles.modeTextActive]}
-            >
-              Регистрация
-            </Text>
-          </Pressable>
-        </View>
 
         <Text style={styles.label}>{isLogin ? 'ЛОГИН ИЛИ EMAIL' : 'ЛОГИН'}</Text>
         <TextInput
@@ -200,6 +175,19 @@ export default function AuthScreen({ navigation, auth }) {
               : isLogin
                 ? 'Войти'
                 : 'Зарегистрироваться'}
+          </Text>
+        </Pressable>
+
+        <Pressable
+          testID="auth-switch"
+          accessibilityRole="button"
+          onPress={() => switchMode(isLogin ? 'register' : 'login')}
+          style={styles.switchButton}
+        >
+          <Text style={styles.switchText}>
+            {isLogin
+              ? 'Нет аккаунта? Зарегистрироваться'
+              : 'Уже есть аккаунт? Войти'}
           </Text>
         </Pressable>
 
@@ -360,8 +348,17 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.4,
   },
+  switchButton: {
+    marginTop: 14,
+    paddingVertical: 7,
+  },
+  switchText: {
+    color: colors.amber,
+    fontFamily: fonts.mono,
+    fontSize: 10,
+  },
   settingsToggle: {
-    marginTop: 20,
+    marginTop: 12,
     paddingVertical: 6,
   },
   settingsToggleText: {

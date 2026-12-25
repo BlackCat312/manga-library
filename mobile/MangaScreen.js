@@ -86,7 +86,7 @@ export default function MangaScreen({ navigation, route, user }) {
 
   function openChapter(chapter) {
     if (!user) {
-      navigation.navigate('Auth');
+      navigation.navigate('Login');
       return;
     }
     navigation.navigate('Reader', {
@@ -187,7 +187,7 @@ export default function MangaScreen({ navigation, route, user }) {
           <Pressable
             testID="manga-login"
             accessibilityRole="button"
-            onPress={() => navigation.navigate('Auth')}
+            onPress={() => navigation.navigate('Login')}
             style={styles.loginButton}
           >
             <Text style={styles.loginText}>Войти</Text>

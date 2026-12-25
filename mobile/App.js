@@ -120,10 +120,20 @@ export default function App() {
               )}
             </Stack.Screen>
             <Stack.Screen
-              name="Auth"
+              name="Login"
               options={{ title: 'Вход', headerBackTitle: 'Назад' }}
             >
-              {(props) => <AuthScreen {...props} auth={auth} />}
+              {(props) => (
+                <AuthScreen {...props} auth={auth} mode="login" />
+              )}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Register"
+              options={{ title: 'Регистрация', headerBackTitle: 'Назад' }}
+            >
+              {(props) => (
+                <AuthScreen {...props} auth={auth} mode="register" />
+              )}
             </Stack.Screen>
             <Stack.Screen
               name="Profile"

@@ -78,10 +78,18 @@ export default function ProfileScreen({ navigation, auth }) {
         <Pressable
           testID="profile-login"
           accessibilityRole="button"
-          onPress={() => navigation.navigate('Auth')}
+          onPress={() => navigation.navigate('Login')}
           style={styles.primaryButton}
         >
           <Text style={styles.primaryText}>Войти</Text>
+        </Pressable>
+        <Pressable
+          testID="profile-register"
+          accessibilityRole="button"
+          onPress={() => navigation.navigate('Register')}
+          style={styles.registerButton}
+        >
+          <Text style={styles.registerText}>Регистрация</Text>
         </Pressable>
       </View>
     );
@@ -378,6 +386,18 @@ const styles = StyleSheet.create({
     fontFamily: fonts.mono,
     fontSize: 11,
     fontWeight: '700',
+  },
+  registerButton: {
+    borderColor: colors.border,
+    borderWidth: 1,
+    marginTop: 10,
+    paddingHorizontal: 24,
+    paddingVertical: 11,
+  },
+  registerText: {
+    color: colors.muted,
+    fontFamily: fonts.mono,
+    fontSize: 10,
   },
   secondaryButton: {
     alignItems: 'center',

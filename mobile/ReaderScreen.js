@@ -62,7 +62,7 @@ export default function ReaderScreen({ navigation, route, user }) {
         <Pressable
           testID="reader-login"
           accessibilityRole="button"
-          onPress={() => navigation.navigate('Auth')}
+          onPress={() => navigation.navigate('Login')}
           style={styles.primaryButton}
         >
           <Text style={styles.primaryText}>Войти</Text>
