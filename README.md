@@ -24,17 +24,20 @@ bash start.sh
 
 ## Быстрый просмотр мобильного приложения
 
-**Windows:** двойной щелчок **`start-mobile.bat`**.
+Для связанного режима — общий аккаунт, каталог, чтение, прогресс, избранное и админка — запустите сайт и приложение вместе:
 
-**macOS / Linux:** `bash start-mobile.sh`.
+**Windows:** двойной щелчок **`start-all.bat`**.
 
-Откроется «Манга-полка» в браузере — готовая Expo Web-сборка React Native-приложения. Node.js и npm для просмотра не нужны, достаточно Python 3.10+. На компьютере переходы работают по кнопкам; свайп относится к телефону. Исходники и пересборка — в [mobile/README.md](mobile/README.md).
+**macOS / Linux:** `bash start-all.sh`.
+
+Либо запустите отдельно сайт (`start.bat` / `bash start.sh`) и приложение (`start-mobile.bat` / `bash start-mobile.sh`). Приложение откроется в браузере как готовая Expo Web-сборка; Node.js и npm для просмотра не нужны, достаточно Python 3.10+. Для входа используйте общие аккаунты `reader / reader123` и `admin / admin123`; приложение обращается к API сайта на `http://127.0.0.1:5000`. На компьютере переходы работают по кнопкам; свайп относится к телефону. Исходники и настройка адреса API — в [mobile/README.md](mobile/README.md).
 
 ## Документы для проверки
 
 - [Отчёт по учебной практике (PDF)](report/otchet.pdf) — 50 страниц, 15 рисунков, 9 таблиц, приложение «Сводка документов».
 - [Отчёт по этапу 1 дополнительного задания (PDF)](report/mobile-stage-1.pdf) — 11 страниц, мобильное приложение «Манга-полка».
-- [Мобильное приложение «Манга-полка»](mobile/README.md) — React Native/Expo, этапы 1–4, AsyncStorage, React Navigation и инструкция запуска.
+- [Мобильное приложение «Манга-полка»](mobile/README.md) — React Native/Expo, этапы 1–4, общий аккаунт, каталог, чтение, админка и инструкция запуска.
+- [Интеграция: каталог сайта](screenshots/mobile/integration-catalog.png), [чтение главы](screenshots/mobile/integration-reader.png), [профиль](screenshots/mobile/integration-profile-reading.png), [админка](screenshots/mobile/integration-admin.png).
 - [Этап 2: все записи после сброса](screenshots/mobile/stage-2-all.png).
 - [Этап 2: поиск, фильтры и сортировка](screenshots/mobile/stage-2-filtered.png).
 - [Этап 3: фильтр и редактирование](screenshots/mobile/stage-3-filter-active.png), [форма](screenshots/mobile/stage-3-filter-edit.png), [после перезапуска](screenshots/mobile/stage-3-after-restart.png), [список с сохранённой правкой](screenshots/mobile/stage-3-after-restart-list.png).
@@ -217,6 +220,8 @@ HTTPS (`MANGA_COOKIE_SECURE=1`) и ограничить `MANGA_CORS_ORIGINS`.
 ├── start_mobile.py            просмотр готовой мобильной web-сборки
 ├── start-mobile.bat           мобильное приложение в Windows
 ├── start-mobile.sh            мобильное приложение в macOS/Linux
+├── start-all.bat              сайт + приложение в Windows
+├── start-all.sh               сайт + приложение в macOS/Linux
 ├── templates/
 │   ├── base.html              общий каркас
 │   ├── index.html             каталог
@@ -257,6 +262,7 @@ HTTPS (`MANGA_COOKIE_SECURE=1`) и ограничить `MANGA_CORS_ORIGINS`.
 | GET | `/api/manga` | каталог, `q`, `genre`, `page`, `per_page` |
 | POST | `/api/manga` | создание манги (admin) |
 | GET | `/api/manga/<id>` | тайтл с главами и отзывами |
+| GET | `/api/chapters/<id>` | текст главы для мобильной читалки (нужен вход) |
 | PUT | `/api/manga/<id>` | изменение манги (admin) |
 | DELETE | `/api/manga/<id>` | удаление манги (admin) |
 | POST | `/api/readings` | прогресс/закладки (`is_favorite`) |

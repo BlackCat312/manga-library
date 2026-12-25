@@ -54,6 +54,65 @@ function Header({ total, completed, onAdd, saving }) {
   );
 }
 
+function AccountBar({ user, authLoading, navigation }) {
+  const isAdmin = user && user.role === 'admin';
+  return (
+    <View style={styles.accountBar} testID="account-bar">
+      <View style={styles.accountIdentity}>
+        <Text style={styles.accountEyebrow}>
+          {user ? 'АККАУНТ' : 'ГОСТЬ'}
+        </Text>
+        <Text
+          testID="account-name"
+          style={styles.accountName}
+          numberOfLines={1}
+        >
+          {authLoading
+            ? 'Проверка…'
+            : user
+              ? user.username
+              : 'Вход не выполнен'}
+        </Text>
+        {user ? (
+          <Text style={styles.accountRole}>
+            {isAdmin ? 'Администратор' : 'Читатель'}
+          </Text>
+        ) : null}
+      </View>
+      <View style={styles.accountActions}>
+        <Pressable
+          testID="account-catalog"
+          accessibilityRole="button"
+          onPress={() => navigation.navigate('Catalog')}
+          style={styles.accountButton}
+        >
+          <Text style={styles.accountButtonText}>Каталог</Text>
+        </Pressable>
+        <Pressable
+          testID={user ? 'account-profile' : 'account-login'}
+          accessibilityRole="button"
+          onPress={() => navigation.navigate(user ? 'Profile' : 'Auth')}
+          style={styles.accountButton}
+        >
+          <Text style={styles.accountButtonText}>
+            {user ? 'Профиль' : 'Войти'}
+          </Text>
+        </Pressable>
+        {isAdmin ? (
+          <Pressable
+            testID="account-admin"
+            accessibilityRole="button"
+            onPress={() => navigation.navigate('Admin')}
+            style={[styles.accountButton, styles.accountButtonAdmin]}
+          >
+            <Text style={styles.accountAdminText}>Админка</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
 function EmptyState({ code, title, message, testID, onReset }) {
   return (
     <View style={styles.empty} testID={testID}>
@@ -102,6 +161,8 @@ export default function HomeScreen({
   saveBooks,
   saving,
   saveError,
+  user,
+  authLoading,
 }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
@@ -239,6 +300,11 @@ export default function HomeScreen({
                 onAdd={openAdd}
                 saving={saving}
               />
+              <AccountBar
+                user={user}
+                authLoading={authLoading}
+                navigation={navigation}
+              />
               <FilterBar
                 query={query}
                 onChangeQuery={setQuery}
@@ -304,6 +370,65 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingBottom: 12,
+  },
+  accountBar: {
+    alignItems: 'center',
+    borderBottomColor: colors.border,
+    borderBottomWidth: 1,
+    borderTopColor: colors.border,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+    paddingVertical: 12,
+  },
+  accountIdentity: {
+    flex: 1,
+    paddingRight: 8,
+  },
+  accountEyebrow: {
+    color: colors.dim,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+    letterSpacing: 1,
+  },
+  accountName: {
+    color: colors.text,
+    fontFamily: fonts.body,
+    fontSize: 13,
+    fontWeight: '700',
+    marginTop: 2,
+  },
+  accountRole: {
+    color: colors.red,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+    marginTop: 2,
+  },
+  accountActions: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  accountButton: {
+    borderColor: colors.border,
+    borderWidth: 1,
+    marginLeft: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+  },
+  accountButtonAdmin: {
+    borderColor: colors.red,
+  },
+  accountButtonText: {
+    color: colors.muted,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+  },
+  accountAdminText: {
+    color: colors.red,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+    fontWeight: '700',
   },
   eyebrowRow: {
     alignItems: 'center',

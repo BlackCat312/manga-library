@@ -1,13 +1,49 @@
 # Манга-полка — мобильное приложение
 
-Дополнительное задание к проекту «Онлайн-библиотека манги», этапы 1–4:
-от структуры JSON к первому экрану приложения, затем поиск, фильтры и
-сортировка, сохранение изменений в AsyncStorage и навигация по карточкам.
-Отчёт по этапу 1:
+Дополнительное задание к проекту «Онлайн-библиотека манги», этапы 1–4 и
+интеграция с сайтом. Отчёт по этапу 1:
 [PDF](../report/mobile-stage-1.pdf) и [DOCX](../report/mobile-stage-1.docx).
 Приложение показывает личный список чтения, приоритеты, плановое время и
-отметку о прочтении. Начальные данные берутся из `data.json`; после первого
-изменения используется локальное хранилище. Сеть и сервер не используются.
+отметку о прочтении. Начальные данные полки берутся из `data.json`; после
+первого изменения используется локальное хранилище. Для разделов сайта
+(аккаунт, каталог, чтение, профиль, админка) приложение обращается к API
+Flask-сайта.
+
+## Связь с сайтом
+
+Один аккаунт работает и на сайте, и в приложении:
+
+- вход и регистрация идут через `/api/login` и `/api/register`;
+- токен хранится в AsyncStorage под ключом
+  `practice:manga-shelf:token`;
+- профиль, роль, email и дата регистрации отдаются `/api/me` и
+  показываются в разделе «Профиль»;
+- роль `admin` видит раздел «Админка» и может создавать, изменять и удалять
+  мангу через `/api/manga` — эти же изменения сразу видны на сайте;
+- роль `user` не видит админку;
+- каталог, тайтл, главы, отзывы, избранное и прогресс чтения берутся с сайта;
+  чтение главы через `/api/chapters/<id>` обновляет `last_chapter` в
+  `/api/readings`, поэтому прогресс виден в профиле сайта;
+- «Манга-полка» с полями `priority`, `estimatedHours`, `completed` остаётся
+  локальной, как и было выбрано для этого проекта.
+
+Адрес API по умолчанию — `http://127.0.0.1:5000`. Его можно изменить в
+форме входа в разделе «Настройки подключения»; для телефона укажите
+`http://<IP компьютера>:5000`. В `app.py` разрешены CORS-origins
+`http://127.0.0.1:4173–4222` и `http://localhost:4173–4222`.
+
+Сценарии интеграции:
+
+- [Гостевой главный экран](../screenshots/mobile/integration-home-guest.png)
+- [Регистрация общего аккаунта](../screenshots/mobile/integration-auth.png)
+- [Профиль обычного пользователя](../screenshots/mobile/integration-profile-user.png)
+- [Каталог сайта](../screenshots/mobile/integration-catalog.png)
+- [Тайтл и главы](../screenshots/mobile/integration-manga.png)
+- [Чтение главы](../screenshots/mobile/integration-reader.png)
+- [Профиль с прогрессом чтения](../screenshots/mobile/integration-profile-reading.png)
+- [Главный экран администратора](../screenshots/mobile/integration-home-admin.png)
+- [Админка каталога](../screenshots/mobile/integration-admin.png)
+- [Форма добавления манги](../screenshots/mobile/integration-admin-form.png)
 
 ## Этап 2: поиск, фильтры и сортировка
 
@@ -104,15 +140,17 @@
 
 ### Быстрый просмотр без Node.js
 
-В корне проекта:
+Для связанного режима (общий аккаунт, каталог, чтение, админка) в корне
+проекта:
 
-- Windows: двойной щелчок `start-mobile.bat`;
-- macOS/Linux: `bash start-mobile.sh`.
+- Windows: двойной щелчок `start-all.bat`;
+- macOS/Linux: `bash start-all.sh`.
 
-Запускается готовая сборка `mobile/dist` на локальном Python-сервере и
-открывается браузер. Это Expo Web-версия React Native-приложения; Node.js,
-npm и интернет для просмотра не нужны. Для проверки свайпа нужно приложение
-на телефоне или Android/iOS-эмуляторе.
+Запускаются сайт и готовая сборка `mobile/dist` на локальном Python-сервере,
+открываются два браузера. Приложение использует API сайта. Node.js, npm и
+интернет для просмотра не нужны. Если нужен только локальный экран полки,
+запустите сайт отдельно и `start-mobile.bat` / `bash start-mobile.sh`.
+Для проверки свайпа нужно приложение на телефоне или Android/iOS-эмуляторе.
 
 ### Из исходников
 
@@ -154,14 +192,23 @@ npm run validate:data
 
 ```text
 mobile/
-├── App.js                   React Navigation, загрузка, updateBook и стек Home → Details
-├── HomeScreen.js            поиск, фильтры, сортировка, добавление и удаление
-├── DetailsScreen.js         просмотр и редактирование выбранной записи
-├── useBooks.js              AsyncStorage, loadError, retryLoad, saveBooks
+├── App.js                   стек Home → Details + Auth, Profile, Catalog, Manga, Reader, Admin
+├── HomeScreen.js            поиск, фильтры, сортировка, добавление, удаление и блок аккаунта
+├── DetailsScreen.js         просмотр и редактирование локальной записи полки
+├── AuthScreen.js            вход, регистрация и адрес API
+├── ProfileScreen.js         общий профиль и чтения с сайта
+├── CatalogScreen.js         каталог сайта с поиском и жанрами
+├── MangaScreen.js           тайтл, главы, отзывы, избранное
+├── ReaderScreen.js          чтение главы и сохранение прогресса
+├── AdminScreen.js           управление каталогом для роли admin
+├── api.js                   HTTP-клиент, токен и адрес сайта
+├── useAuth.js               загрузка/вход/регистрация/выход
+├── useBooks.js              локальная полка, AsyncStorage, loadError, retryLoad, saveBooks
+├── components/AdminMangaFormModal.js форма манги для админки
 ├── components/FilterBar.js  поиск, категория, статус, сортировка и сброс
 ├── components/MangaCard.js  карточка записи, получает item через props
-├── components/MangaFormModal.js форма добавления записи
-├── data.json                18 записей: поля id, title, subject, priority, estimatedHours, completed
+├── components/MangaFormModal.js форма добавления локальной записи
+├── data.json                18 записей полки: id, title, subject, priority, estimatedHours, completed
 ├── theme.js                 цвета и шрифты
 ├── scripts/validate-data.js проверка JSON
 ├── dist/                    готовая Expo Web-сборка для start_mobile.py
@@ -189,3 +236,7 @@ mobile/
 также `useMemo` для вычисления видимой выборки. Счётчик «Найдено» строится по
 длине этой выборки, верхние показатели — по полному списку. Ключ хранилища —
 `practice:manga-shelf:v1`; при отсутствии ключа загружается `data.json`.
+
+Для сайтовых разделов `App.js` получает состояние из `useAuth`, а экраны
+используют `apiRequest` и `api.js`. Токен и адрес API сохраняются отдельно;
+выход из приложения очищает токен, но не удаляет локальную «Манга-полку».

@@ -76,11 +76,19 @@ app.json.ensure_ascii = False
 # CORS нужен для возможности обращаться к API из отдельного клиента.
 # По умолчанию разрешены только локальные origin фронтенда; для эксплуатации
 # задайте MANGA_CORS_ORIGINS через запятую.
+DEFAULT_CORS_ORIGINS = [
+    "http://127.0.0.1:5000",
+    "http://localhost:5000",
+]
+for _port in range(4173, 4223):
+    DEFAULT_CORS_ORIGINS.append(f"http://127.0.0.1:{_port}")
+    DEFAULT_CORS_ORIGINS.append(f"http://localhost:{_port}")
+
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
         "MANGA_CORS_ORIGINS",
-        "http://127.0.0.1:5000,http://localhost:5000",
+        ",".join(DEFAULT_CORS_ORIGINS),
     ).split(",")
     if origin.strip()
 ]
@@ -1524,6 +1532,67 @@ def api_manga_detail(manga_id: int):
             "reviews": [dict(review) for review in reviews],
             "average_rating": average_rating,
             "reviews_count": int(average["count"] or 0),
+        }
+    )
+
+
+@app.get("/api/chapters/<int:chapter_id>")
+@api_login_required
+def api_chapter_detail(chapter_id: int):
+    """Возвращает главу с текстом для мобильного читателя."""
+    db = get_db()
+    chapter = db.execute(
+        """
+        SELECT c.id, c.manga_id, c.chapter_number, c.title, c.pages_count,
+               c.content_url, m.title AS manga_title, m.author AS manga_author,
+               m.cover_url
+        FROM chapters c
+        JOIN manga m ON m.id = c.manga_id
+        WHERE c.id = ?
+        """,
+        (chapter_id,),
+    ).fetchone()
+    if chapter is None:
+        return api_errors({"chapter": "Глава не найдена"}, 404)
+
+    chapter = dict(chapter)
+    manga_id = int(chapter["manga_id"])
+    chapter_count = db.execute(
+        "SELECT COUNT(*) FROM chapters WHERE manga_id = ?", (manga_id,)
+    ).fetchone()[0]
+    previous_chapter = db.execute(
+        """
+        SELECT id, chapter_number, title
+        FROM chapters
+        WHERE manga_id = ? AND chapter_number < ?
+        ORDER BY chapter_number DESC
+        LIMIT 1
+        """,
+        (manga_id, chapter["chapter_number"]),
+    ).fetchone()
+    next_chapter = db.execute(
+        """
+        SELECT id, chapter_number, title
+        FROM chapters
+        WHERE manga_id = ? AND chapter_number > ?
+        ORDER BY chapter_number ASC
+        LIMIT 1
+        """,
+        (manga_id, chapter["chapter_number"]),
+    ).fetchone()
+
+    paragraphs = load_chapter_paragraphs(chapter.get("content_url") or "")
+    word_count = sum(len(paragraph.split()) for paragraph in paragraphs)
+
+    return jsonify(
+        {
+            "chapter": chapter,
+            "paragraphs": paragraphs,
+            "word_count": word_count,
+            "reading_minutes": max(1, round(word_count / 180)) if word_count else 0,
+            "chapter_count": int(chapter_count or 0),
+            "previous_chapter": dict(previous_chapter) if previous_chapter else None,
+            "next_chapter": dict(next_chapter) if next_chapter else None,
         }
     )
 

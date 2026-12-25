@@ -7,9 +7,16 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DarkTheme, NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 
+import AdminScreen from './AdminScreen';
+import AuthScreen from './AuthScreen';
+import CatalogScreen from './CatalogScreen';
 import DetailsScreen from './DetailsScreen';
 import HomeScreen from './HomeScreen';
+import MangaScreen from './MangaScreen';
+import ProfileScreen from './ProfileScreen';
+import ReaderScreen from './ReaderScreen';
 import { colors, fonts } from './theme';
+import useAuth from './useAuth';
 import useBooks from './useBooks';
 
 const Stack = createStackNavigator();
@@ -29,6 +36,7 @@ const NAV_THEME = {
 
 export default function App() {
   const { books, loadError, retryLoad, saveBooks, saving, saveError } = useBooks();
+  const auth = useAuth();
 
   if (books === null) {
     return (
@@ -87,6 +95,8 @@ export default function App() {
                   saveBooks={saveBooks}
                   saving={saving}
                   saveError={saveError}
+                  user={auth.user}
+                  authLoading={auth.loading}
                 />
               )}
             </Stack.Screen>
@@ -108,6 +118,42 @@ export default function App() {
                   saveError={saveError}
                 />
               )}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Auth"
+              options={{ title: 'Вход', headerBackTitle: 'Назад' }}
+            >
+              {(props) => <AuthScreen {...props} auth={auth} />}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Profile"
+              options={{ title: 'Профиль', headerBackTitle: 'Назад' }}
+            >
+              {(props) => <ProfileScreen {...props} auth={auth} />}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Catalog"
+              options={{ title: 'Каталог', headerBackTitle: 'Назад' }}
+            >
+              {(props) => <CatalogScreen {...props} />}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Manga"
+              options={{ title: 'Тайтл', headerBackTitle: 'Назад' }}
+            >
+              {(props) => <MangaScreen {...props} user={auth.user} />}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Reader"
+              options={{ title: 'Чтение', headerBackTitle: 'Назад' }}
+            >
+              {(props) => <ReaderScreen {...props} user={auth.user} />}
+            </Stack.Screen>
+            <Stack.Screen
+              name="Admin"
+              options={{ title: 'Админка', headerBackTitle: 'Назад' }}
+            >
+              {(props) => <AdminScreen {...props} user={auth.user} />}
             </Stack.Screen>
           </Stack.Navigator>
         </NavigationContainer>
