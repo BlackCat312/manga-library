@@ -25,6 +25,8 @@ bash start.sh
 ## Документы для проверки
 
 - [Отчёт по учебной практике (PDF)](report/otchet.pdf) — 50 страниц, 15 рисунков, 9 таблиц, приложение «Сводка документов».
+- [Отчёт по этапу 1 дополнительного задания (PDF)](report/mobile-stage-1.pdf) — 11 страниц, мобильное приложение «Манга-полка».
+- [Мобильное приложение «Манга-полка»](mobile/README.md) — React Native/Expo, data.json и инструкция запуска.
 - [ER-диаграмма базы данных (draw.io)](report/database.drawio) — 5 таблиц, 3НФ, представление `manga_ratings`.
 - [Сводка исходных и итоговых документов (PDF)](report/svodka-dokumentov.pdf).
 - [Редактируемая версия отчёта (DOCX)](report/otchet.docx).
@@ -48,6 +50,7 @@ bash start.sh
 - средний рейтинг не хранится в `manga`, а вычисляется представлением `manga_ratings` по отзывам;
 - HTML5, CSS3, Vanilla JavaScript (без фреймворков);
 - ReportLab — «Тираж» (PDF-каталог) и персональный «Лист читателя»;
+- React Native / Expo — мобильное приложение «Манга-полка» (дополнительное задание, этап 1);
 - пароли — PBKDF2-HMAC-SHA256 (120 000 итераций, случайная соль);
 - аутентификация — cookie-сессия и подписанный Bearer-токен, роли `user` и `admin`.
 
@@ -219,7 +222,8 @@ HTTPS (`MANGA_COOKIE_SECURE=1`) и ограничить `MANGA_CORS_ORIGINS`.
 │   └── chapters/              54 текста глав
 ├── design/                    этапы исследования и макеты
 ├── tools/                     QA-скрипты, генератор текстов и ER-диаграммы
-├── report/                    исходник, database.drawio и готовый отчёт
+├── report/                    исходник, database.drawio, отчёт этапа 1 и готовый отчёт
+├── mobile/                    React Native/Expo: «Манга-полка», data.json, скриншоты
 ├── screenshots/               скриншоты для отчёта
 └── README.md
 ```

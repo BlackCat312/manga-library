@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "title": "Berserk",
+    "subject": "Тёмное фэнтези",
+    "priority": 1,
+    "estimatedHours": 3.6,
+    "completed": true
+  },
+  {
+    "id": 3,
+    "title": "Monster",
+    "subject": "Психологический триллер",
+    "priority": 1,
+    "estimatedHours": 3.2,
+    "completed": true
+  },
+  {
+    "id": 5,
+    "title": "Chainsaw Man",
+    "subject": "Экшен",
+    "priority": 2,
+    "estimatedHours": 3.6,
+    "completed": false
+  },
+  {
+    "id": 12,
+    "title": "Steins;Gate",
+    "subject": "Научная фантастика",
+    "priority": 2,
+    "estimatedHours": 3.9,
+    "completed": false
+  },
+  {
+    "id": 2,
+    "title": "Vagabond",
+    "subject": "Историческая драма",
+    "priority": 3,
+    "estimatedHours": 4.3,
+    "completed": false
+  },
+  {
+    "id": 4,
+    "title": "Vinland Saga",
+    "subject": "Историческое приключение",
+    "priority": 3,
+    "estimatedHours": 3.9,
+    "completed": false
+  },
+  {
+    "id": 6,
+    "title": "One Piece",
+    "subject": "Приключения",
+    "priority": 3,
+    "estimatedHours": 4.3,
+    "completed": false
+  },
+  {
+    "id": 7,
+    "title": "Naruto",
+    "subject": "Сёнэн",
+    "priority": 3,
+    "estimatedHours": 3.2,
+    "completed": false
+  },
+  {
+    "id": 8,
+    "title": "Bleach",
+    "subject": "Сёнэн",
+    "priority": 3,
+    "estimatedHours": 3.9,
+    "completed": false
+  },
+  {
+    "id": 9,
+    "title": "Attack on Titan",
+    "subject": "Тёмное фэнтези",
+    "priority": 3,
+    "estimatedHours": 3.6,
+    "completed": false
+  },
+  {
+    "id": 10,
+    "title": "Death Note",
+    "subject": "Психологический триллер",
+    "priority": 3,
+    "estimatedHours": 4.3,
+    "completed": false
+  },
+  {
+    "id": 11,
+    "title": "Fullmetal Alchemist",
+    "subject": "Сёнэн",
+    "priority": 3,
+    "estimatedHours": 3.2,
+    "completed": false
+  },
+  {
+    "id": 13,
+    "title": "Cowboy Bebop",
+    "subject": "Космический вестерн",
+    "priority": 3,
+    "estimatedHours": 3.6,
+    "completed": false
+  },
+  {
+    "id": 14,
+    "title": "Neon Genesis Evangelion",
+    "subject": "Меха",
+    "priority": 3,
+    "estimatedHours": 4.3,
+    "completed": false
+  },
+  {
+    "id": 15,
+    "title": "Ghost in the Shell",
+    "subject": "Киберпанк",
+    "priority": 3,
+    "estimatedHours": 3.2,
+    "completed": false
+  },
+  {
+    "id": 16,
+    "title": "Akira",
+    "subject": "Киберпанк",
+    "priority": 3,
+    "estimatedHours": 3.9,
+    "completed": false
+  },
+  {
+    "id": 17,
+    "title": "20th Century Boys",
+    "subject": "Психологический триллер",
+    "priority": 3,
+    "estimatedHours": 3.6,
+    "completed": false
+  },
+  {
+    "id": 18,
+    "title": "Nausicaa of the Valley of the Wind",
+    "subject": "Фэнтези",
+    "priority": 3,
+    "estimatedHours": 4.3,
+    "completed": false
+  }
+]
