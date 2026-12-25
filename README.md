@@ -26,10 +26,11 @@ bash start.sh
 
 - [Отчёт по учебной практике (PDF)](report/otchet.pdf) — 50 страниц, 15 рисунков, 9 таблиц, приложение «Сводка документов».
 - [Отчёт по этапу 1 дополнительного задания (PDF)](report/mobile-stage-1.pdf) — 11 страниц, мобильное приложение «Манга-полка».
-- [Мобильное приложение «Манга-полка»](mobile/README.md) — React Native/Expo, этапы 1–3, AsyncStorage и инструкция запуска.
+- [Мобильное приложение «Манга-полка»](mobile/README.md) — React Native/Expo, этапы 1–4, AsyncStorage, React Navigation и инструкция запуска.
 - [Этап 2: все записи после сброса](screenshots/mobile/stage-2-all.png).
 - [Этап 2: поиск, фильтры и сортировка](screenshots/mobile/stage-2-filtered.png).
 - [Этап 3: фильтр и редактирование](screenshots/mobile/stage-3-filter-active.png), [форма](screenshots/mobile/stage-3-filter-edit.png), [после перезапуска](screenshots/mobile/stage-3-after-restart.png), [список с сохранённой правкой](screenshots/mobile/stage-3-after-restart-list.png).
+- [Этап 4: фильтр и переход к Berserk](screenshots/mobile/stage-4-home-filtered.png), [карточка Berserk](screenshots/mobile/stage-4-details-berserk.png), [карточка Monster](screenshots/mobile/stage-4-details-monster.png), [список после сброса](screenshots/mobile/stage-4-home-reset-list.png).
 - [ER-диаграмма базы данных (draw.io)](report/database.drawio) — 5 таблиц, 3НФ, представление `manga_ratings`.
 - [Сводка исходных и итоговых документов (PDF)](report/svodka-dokumentov.pdf).
 - [Редактируемая версия отчёта (DOCX)](report/otchet.docx).
@@ -53,7 +54,7 @@ bash start.sh
 - средний рейтинг не хранится в `manga`, а вычисляется представлением `manga_ratings` по отзывам;
 - HTML5, CSS3, Vanilla JavaScript (без фреймворков);
 - ReportLab — «Тираж» (PDF-каталог) и персональный «Лист читателя»;
-- React Native / Expo — мобильное приложение «Манга-полка» (дополнительное задание, этапы 1–3);
+- React Native / Expo + React Navigation 7 — мобильное приложение «Манга-полка» (дополнительное задание, этапы 1–4);
 - пароли — PBKDF2-HMAC-SHA256 (120 000 итераций, случайная соль);
 - аутентификация — cookie-сессия и подписанный Bearer-токен, роли `user` и `admin`.
 

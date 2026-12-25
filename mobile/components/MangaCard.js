@@ -14,7 +14,7 @@ const priorityLabels = {
   3: 'P3',
 };
 
-export default function MangaCard({ item, onEdit, onDelete, disabled }) {
+export default function MangaCard({ item, onOpen, onDelete, disabled }) {
   const accent = priorityColors[item.priority] || colors.dim;
   const priority = priorityLabels[item.priority] || `P${item.priority}`;
 
@@ -22,52 +22,64 @@ export default function MangaCard({ item, onEdit, onDelete, disabled }) {
     <View
       testID="manga-card"
       style={[styles.card, { borderLeftColor: accent }]}
-      accessibilityLabel={`${item.title}, ${item.subject}, приоритет ${item.priority}`}
     >
-      <View style={styles.topRow}>
-        <Text style={styles.number}>No. {String(item.id).padStart(2, '0')}</Text>
-        <View style={[styles.priorityBadge, { borderColor: accent }]}>
-          <Text style={[styles.priorityText, { color: accent }]}>{priority}</Text>
+      <Pressable
+        testID={`open-${item.id}`}
+        accessibilityRole="button"
+        accessibilityLabel={`${item.title}, ${item.subject}, приоритет ${item.priority}`}
+        disabled={disabled}
+        onPress={() => onOpen(item)}
+        style={({ pressed }) => [
+          styles.cardMain,
+          disabled && styles.disabled,
+          pressed && styles.pressed,
+        ]}
+      >
+        <View style={styles.topRow}>
+          <Text style={styles.number}>No. {String(item.id).padStart(2, '0')}</Text>
+          <View style={[styles.priorityBadge, { borderColor: accent }]}>
+            <Text style={[styles.priorityText, { color: accent }]}>{priority}</Text>
+          </View>
         </View>
-      </View>
 
-      <Text style={styles.subject}>{item.subject.toUpperCase()}</Text>
-      <Text style={styles.title} numberOfLines={2} ellipsizeMode="tail">
-        {item.title}
-      </Text>
+        <Text style={styles.subject}>{item.subject.toUpperCase()}</Text>
+        <Text style={styles.title} numberOfLines={2} ellipsizeMode="tail">
+          {item.title}
+        </Text>
 
-      <View style={styles.bottomRow}>
-        <Text style={styles.hours}>{item.estimatedHours.toFixed(1)} ч</Text>
-        <View
-          style={[
-            styles.statusBadge,
-            item.completed ? styles.statusDone : styles.statusPlanned,
-          ]}
-        >
-          <Text
+        <View style={styles.bottomRow}>
+          <Text style={styles.hours}>{item.estimatedHours.toFixed(1)} ч</Text>
+          <View
             style={[
-              styles.statusText,
-              item.completed ? styles.statusTextDone : styles.statusTextPlanned,
+              styles.statusBadge,
+              item.completed ? styles.statusDone : styles.statusPlanned,
             ]}
           >
-            {item.completed ? '✓ ПРОЧИТАНО' : 'В ПЛАНАХ'}
-          </Text>
+            <Text
+              style={[
+                styles.statusText,
+                item.completed ? styles.statusTextDone : styles.statusTextPlanned,
+              ]}
+            >
+              {item.completed ? '✓ ПРОЧИТАНО' : 'В ПЛАНАХ'}
+            </Text>
+          </View>
         </View>
-      </View>
+      </Pressable>
 
       <View style={styles.actions}>
         <Pressable
-          testID={`edit-${item.id}`}
+          testID={`open-action-${item.id}`}
           accessibilityRole="button"
           disabled={disabled}
-          onPress={() => onEdit(item)}
+          onPress={() => onOpen(item)}
           style={({ pressed }) => [
             styles.actionButton,
-            disabled && styles.actionDisabled,
-            pressed && styles.actionPressed,
+            disabled && styles.disabled,
+            pressed && styles.pressed,
           ]}
         >
-          <Text style={styles.actionText}>Изменить</Text>
+          <Text style={styles.actionText}>Подробнее</Text>
         </Pressable>
         <Pressable
           testID={`delete-${item.id}`}
@@ -76,8 +88,8 @@ export default function MangaCard({ item, onEdit, onDelete, disabled }) {
           onPress={() => onDelete(item)}
           style={({ pressed }) => [
             styles.actionButton,
-            disabled && styles.actionDisabled,
-            pressed && styles.actionPressed,
+            disabled && styles.disabled,
+            pressed && styles.pressed,
           ]}
         >
           <Text style={styles.deleteText}>Удалить</Text>
@@ -94,6 +106,9 @@ const styles = StyleSheet.create({
     borderLeftWidth: 4,
     borderRadius: 2,
     borderWidth: 1,
+    overflow: 'hidden',
+  },
+  cardMain: {
     paddingHorizontal: 16,
     paddingVertical: 14,
   },
@@ -175,17 +190,20 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderTopWidth: 1,
     flexDirection: 'row',
-    marginTop: 12,
-    paddingTop: 9,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   },
   actionButton: {
     marginRight: 18,
   },
-  actionPressed: {
-    opacity: 0.6,
+  pressed: {
+    opacity: 0.7,
   },
   actionDisabled: {
     opacity: 0.35,
+  },
+  disabled: {
+    opacity: 0.4,
   },
   actionText: {
     color: colors.cyan,

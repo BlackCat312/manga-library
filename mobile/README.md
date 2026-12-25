@@ -1,8 +1,9 @@
 # Манга-полка — мобильное приложение
 
-Дополнительное задание к проекту «Онлайн-библиотека манги», этапы 1–3:
+Дополнительное задание к проекту «Онлайн-библиотека манги», этапы 1–4:
 от структуры JSON к первому экрану приложения, затем поиск, фильтры и
-сортировка, затем сохранение изменений в AsyncStorage. Отчёт по этапу 1:
+сортировка, сохранение изменений в AsyncStorage и навигация по карточкам.
+Отчёт по этапу 1:
 [PDF](../report/mobile-stage-1.pdf) и [DOCX](../report/mobile-stage-1.docx).
 Приложение показывает личный список чтения, приоритеты, плановое время и
 отметку о прочтении. Начальные данные берутся из `data.json`; после первого
@@ -33,20 +34,20 @@
 
 ## Этап 3: сохранение в AsyncStorage
 
-Полный список хранится в состоянии `data`, а видимый список для `FlatList`
-вычисляется из него поиском, фильтрами и сортировкой. Начальные записи
+Полный список хранится в хуке `useBooks` (`books`); `FlatList` получает
+видимый список после поиска, фильтров и сортировки. Начальные записи
 загружаются из `data.json`, если ключа `practice:manga-shelf:v1` ещё нет.
 
 - `AsyncStorage.getItem` читает сохранённый массив; пустой массив `[]`
   сохраняется и загружается как пустой список.
-- `saveData(nextData)` записывает весь массив, обновляет `data` и возвращает
+- `saveBooks(nextBooks)` записывает весь массив, обновляет `books` и возвращает
   `true` только после успешной записи.
-- `MangaFormModal` добавляет новую запись с уникальным `id` или редактирует
-  существующую.
+- `MangaFormModal` добавляет новую запись с уникальным `id`; редактирование
+  перенесено на экран `DetailsScreen`.
 - Удаление фильтрует полный список по `id`, поэтому скрытые фильтром записи
   не затрагиваются.
-- На время сохранения кнопки добавления, редактирования, удаления и форма
-  отключаются; ошибка сохранения выводится рядом со списком и в форме.
+- На время сохранения кнопки, форма и экран подробностей отключаются; ошибка
+  сохранения выводится рядом со списком и на экране подробностей.
 
 Сценарии этапа 3:
 
@@ -58,6 +59,46 @@
 - [Список с сохранённой правкой и соседними записями](../screenshots/mobile/stage-3-after-restart-list.png)
 - [Удалённая запись отсутствует после перезапуска](../screenshots/mobile/stage-3-deleted-after-restart.png)
 - [Пустой список после удаления всех записей](../screenshots/mobile/stage-3-empty.png)
+
+## Этап 4: навигация Home → Details
+
+Для переходов установлены `@react-navigation/native`, `@react-navigation/stack`,
+`react-native-screens`, `react-native-safe-area-context`,
+`react-native-gesture-handler` и `@react-native-masked-view/masked-view`.
+В `App.js` стек объявлен через `createStackNavigator`, `GestureHandlerRootView`
+и `NavigationContainer`.
+
+- `HomeScreen` получает полный список `books` из `useBooks` и передаёт в
+  `FlatList` только видимый результат поиска, фильтров и сортировки.
+- Основная часть карточки и кнопка «Подробнее» открывают
+  `Details` с параметром `{ id: item.id }`.
+- `DetailsScreen` находит запись по `id`; форма позволяет менять название,
+  категорию, приоритет, время чтения и статус `completed`.
+- Пустое название или категория не сохраняются; выводится сообщение
+  «Укажите название и категорию.». После успешного сохранения показывается
+  «Изменения сохранены.».
+- Подтверждённые изменения сохраняются в общем хуке `useBooks`, а значит — в
+  AsyncStorage и в списке Home.
+- Возврат доступен кнопкой «Назад» в заголовке стека, кнопкой внизу экрана и
+  свайпом вправо от левого края (`gestureEnabled: true`,
+  `gestureDirection: 'horizontal'`). На web JS-стек свайп не поддерживает.
+- Поиск, фильтр и сортировка остаются в состоянии `HomeScreen`, поэтому после
+  возврата продолжают действовать. Добавление и удаление остались на главном
+  экране.
+
+Сценарии этапа 4:
+
+- [Поиск + «Прочитано» + сортировка, видны две записи](../screenshots/mobile/stage-4-home-filtered.png)
+- [Подробности Berserk](../screenshots/mobile/stage-4-details-berserk.png)
+- [Berserk после сохранения](../screenshots/mobile/stage-4-details-berserk-saved.png)
+- [Возврат: поиск, фильтр и сортировка сохранились](../screenshots/mobile/stage-4-home-after-berserk.png)
+- [Подробности Monster](../screenshots/mobile/stage-4-details-monster.png)
+- [Monster после сохранения](../screenshots/mobile/stage-4-details-monster-saved.png)
+- [Monster со статусом false скрыт фильтром «Прочитано»](../screenshots/mobile/stage-4-home-after-monster.png)
+- [После сброса снова 18 записей](../screenshots/mobile/stage-4-home-reset.png)
+- [Обе изменённые записи и остальные карточки](../screenshots/mobile/stage-4-home-reset-list.png)
+- [После перезапуска правки восстановлены](../screenshots/mobile/stage-4-after-restart.png)
+- [Проверка обязательного поля](../screenshots/mobile/stage-4-validation.png)
 
 ## Запуск
 
@@ -91,10 +132,13 @@ npm run validate:data
 
 ```text
 mobile/
-├── App.js                   главный экран, AsyncStorage, useState, FlatList и вычисление выборки
+├── App.js                   React Navigation, загрузка, updateBook и стек Home → Details
+├── HomeScreen.js            поиск, фильтры, сортировка, добавление и удаление
+├── DetailsScreen.js         просмотр и редактирование выбранной записи
+├── useBooks.js              AsyncStorage, loadError, retryLoad, saveBooks
 ├── components/FilterBar.js  поиск, категория, статус, сортировка и сброс
 ├── components/MangaCard.js  карточка записи, получает item через props
-├── components/MangaFormModal.js форма добавления и редактирования
+├── components/MangaFormModal.js форма добавления записи
 ├── data.json                18 записей: поля id, title, subject, priority, estimatedHours, completed
 ├── theme.js                 цвета и шрифты
 ├── scripts/validate-data.js проверка JSON
@@ -114,10 +158,11 @@ mobile/
 | `estimatedHours` | плановое время | плановое время чтения |
 | `completed` | отметка о выполнении | тайтл прочитан |
 
-Главный экран использует `import initialData from './data.json';`,
-`FlatList`, отдельный компонент `MangaCard`, `useState` для строки поиска,
-категории, статуса и сортировки, а также `useMemo` для вычисления видимой
-выборки. Счётчик «Найдено» строится по длине этой выборки, верхние показатели —
-по полному списку. Для хранения используется
-`@react-native-async-storage/async-storage` с ключом
+Хук `useBooks` импортирует `initialData` из `data.json`, читает AsyncStorage и
+отдаёт общий список `books`. `App.js` передаёт его в `HomeScreen` и
+`DetailsScreen`, а обновление одной записи выполняет через `updateBook` и
+`saveBooks`. Главный экран использует `FlatList`, отдельный компонент
+`MangaCard`, `useState` для строки поиска, категории, статуса и сортировки, а
+также `useMemo` для вычисления видимой выборки. Счётчик «Найдено» строится по
+длине этой выборки, верхние показатели — по полному списку. Ключ хранилища —
 `practice:manga-shelf:v1`; при отсутствии ключа загружается `data.json`.
