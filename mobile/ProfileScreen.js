@@ -68,6 +68,14 @@ export default function ProfileScreen({ navigation, auth }) {
     navigation.navigate('Home');
   }
 
+  async function switchAccount() {
+    await auth.logout();
+    navigation.reset({
+      index: 1,
+      routes: [{ name: 'Home' }, { name: 'Login' }],
+    });
+  }
+
   if (!user) {
     return (
       <View style={styles.empty}>
@@ -197,6 +205,14 @@ export default function ProfileScreen({ navigation, auth }) {
           <Text style={styles.secondaryText}>Админка каталога</Text>
         </Pressable>
       ) : null}
+      <Pressable
+        testID="profile-switch"
+        accessibilityRole="button"
+        onPress={switchAccount}
+        style={styles.secondaryButton}
+      >
+        <Text style={styles.secondaryText}>Сменить аккаунт</Text>
+      </Pressable>
       <Pressable
         testID="profile-logout"
         accessibilityRole="button"

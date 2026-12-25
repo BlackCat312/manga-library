@@ -97,6 +97,7 @@ export default function App() {
                   saveError={saveError}
                   user={auth.user}
                   authLoading={auth.loading}
+                  auth={auth}
                 />
               )}
             </Stack.Screen>

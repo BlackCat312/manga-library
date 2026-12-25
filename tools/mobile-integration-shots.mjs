@@ -318,7 +318,30 @@ try {
     assert.equal(catalogAfterDelete.data.items.length, 18);
     await shot(cdp, "integration-admin-after-delete.png");
 
-    console.log("QA интеграции: регистрация, вход, каталог, чтение, профиль и админка пройдены.");
+    // 4. Смена аккаунта и выход из шапки главного экрана.
+    await headerBack(cdp);
+    await waitFor(cdp, `document.querySelector('[data-testid="account-switch"]')`, "кнопка смены аккаунта");
+    await shot(cdp, "integration-home-account-actions.png");
+    await click(cdp, "account-switch");
+    await waitFor(cdp, `document.querySelector('[data-testid="auth-username"]')`, "окно входа после смены аккаунта");
+    await setText(cdp, "auth-username", "reader");
+    await setText(cdp, "auth-password", "reader123");
+    await click(cdp, "auth-submit");
+    await waitFor(
+        cdp,
+        `document.querySelector('[data-testid="profile-username"]')?.innerText.trim() === 'reader'`,
+        "вход под другим аккаунтом",
+    );
+    await headerBack(cdp);
+    await waitFor(
+        cdp,
+        `document.querySelector('[data-testid="account-name"]')?.innerText.trim() === 'reader'`,
+        "новый аккаунт в шапке",
+    );
+    await click(cdp, "account-logout");
+    await waitFor(cdp, `document.querySelector('[data-testid="account-login"]')`, "выход из шапки");
+
+    console.log("QA интеграции: регистрация, вход, каталог, чтение, профиль, админка, смена аккаунта и выход пройдены.");
     if (version.webSocketDebuggerUrl) {
         const browserCdp = await connect(version.webSocketDebuggerUrl);
         await browserCdp.send("Browser.close");

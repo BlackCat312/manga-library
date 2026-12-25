@@ -54,11 +54,19 @@ function Header({ total, completed, onAdd, saving }) {
   );
 }
 
-function AccountBar({ user, authLoading, navigation }) {
+function AccountBar({
+  user,
+  authLoading,
+  navigation,
+  accountBusy,
+  onLogout,
+  onSwitchAccount,
+}) {
   const isAdmin = user && user.role === 'admin';
   return (
-    <View style={styles.accountBar} testID="account-bar">
-      <View style={styles.accountIdentity}>
+    <>
+      <View style={styles.accountBar} testID="account-bar">
+        <View style={styles.accountIdentity}>
         <Text style={styles.accountEyebrow}>
           {user ? 'АККАУНТ' : 'ГОСТЬ'}
         </Text>
@@ -118,8 +126,39 @@ function AccountBar({ user, authLoading, navigation }) {
             <Text style={styles.accountAdminText}>Админка</Text>
           </Pressable>
         ) : null}
+        </View>
       </View>
-    </View>
+      {user ? (
+        <View style={styles.accountSwitchRow}>
+          <Pressable
+            testID="account-switch"
+            accessibilityRole="button"
+            disabled={accountBusy}
+            onPress={onSwitchAccount}
+            style={({ pressed }) => [
+              styles.accountSwitchButton,
+              accountBusy && styles.disabled,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={styles.accountSwitchText}>Сменить аккаунт</Text>
+          </Pressable>
+          <Pressable
+            testID="account-logout"
+            accessibilityRole="button"
+            disabled={accountBusy}
+            onPress={onLogout}
+            style={({ pressed }) => [
+              styles.accountLogoutButton,
+              accountBusy && styles.disabled,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={styles.accountLogoutText}>Выйти</Text>
+          </Pressable>
+        </View>
+      ) : null}
+    </>
   );
 }
 
@@ -173,6 +212,7 @@ export default function HomeScreen({
   saveError,
   user,
   authLoading,
+  auth,
 }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
@@ -181,6 +221,7 @@ export default function HomeScreen({
 
   const [formVisible, setFormVisible] = useState(false);
   const [formSession, setFormSession] = useState(0);
+  const [accountBusy, setAccountBusy] = useState(false);
   const webViewportHeight =
     Platform.OS === 'web' && typeof window !== 'undefined'
       ? window.innerHeight
@@ -236,6 +277,25 @@ export default function HomeScreen({
 
     return sorted;
   }, [books, query, category, status, sortMode]);
+
+  async function logoutAccount() {
+    if (accountBusy) return;
+    setAccountBusy(true);
+    await auth.logout();
+    setAccountBusy(false);
+    navigation.navigate('Home');
+  }
+
+  async function switchAccount() {
+    if (accountBusy) return;
+    setAccountBusy(true);
+    await auth.logout();
+    setAccountBusy(false);
+    navigation.reset({
+      index: 1,
+      routes: [{ name: 'Home' }, { name: 'Login' }],
+    });
+  }
 
   function openAdd() {
     if (saving) return;
@@ -314,6 +374,9 @@ export default function HomeScreen({
                 user={user}
                 authLoading={authLoading}
                 navigation={navigation}
+                accountBusy={accountBusy}
+                onLogout={logoutAccount}
+                onSwitchAccount={switchAccount}
               />
               <Pressable
                 testID="home-read"
@@ -449,6 +512,36 @@ const styles = StyleSheet.create({
     fontSize: 8,
   },
   accountAdminText: {
+    color: colors.red,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+    fontWeight: '700',
+  },
+  accountSwitchRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginBottom: 16,
+    marginTop: -8,
+  },
+  accountSwitchButton: {
+    borderColor: colors.border,
+    borderWidth: 1,
+    marginRight: 8,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+  },
+  accountSwitchText: {
+    color: colors.muted,
+    fontFamily: fonts.mono,
+    fontSize: 8,
+  },
+  accountLogoutButton: {
+    borderColor: colors.red,
+    borderWidth: 1,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+  },
+  accountLogoutText: {
     color: colors.red,
     fontFamily: fonts.mono,
     fontSize: 8,

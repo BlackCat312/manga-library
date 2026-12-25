@@ -37,7 +37,7 @@ bash start.sh
 - [Отчёт по учебной практике (PDF)](report/otchet.pdf) — 50 страниц, 15 рисунков, 9 таблиц, приложение «Сводка документов».
 - [Отчёт по этапу 1 дополнительного задания (PDF)](report/mobile-stage-1.pdf) — 11 страниц, мобильное приложение «Манга-полка».
 - [Мобильное приложение «Манга-полка»](mobile/README.md) — React Native/Expo, этапы 1–4, общий аккаунт, каталог, чтение, админка и инструкция запуска.
-- [Интеграция: каталог сайта](screenshots/mobile/integration-catalog.png), [чтение главы](screenshots/mobile/integration-reader.png), [профиль](screenshots/mobile/integration-profile-reading.png), [админка](screenshots/mobile/integration-admin.png).
+- [Интеграция: каталог сайта](screenshots/mobile/integration-catalog.png), [чтение главы](screenshots/mobile/integration-reader.png), [профиль](screenshots/mobile/integration-profile-reading.png), [админка](screenshots/mobile/integration-admin.png), [смена и выход из аккаунта](screenshots/mobile/integration-home-account-actions.png).
 - [Этап 2: все записи после сброса](screenshots/mobile/stage-2-all.png).
 - [Этап 2: поиск, фильтры и сортировка](screenshots/mobile/stage-2-filtered.png).
 - [Этап 3: фильтр и редактирование](screenshots/mobile/stage-3-filter-active.png), [форма](screenshots/mobile/stage-3-filter-edit.png), [после перезапуска](screenshots/mobile/stage-3-after-restart.png), [список с сохранённой правкой](screenshots/mobile/stage-3-after-restart-list.png).
