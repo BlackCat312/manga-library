@@ -110,6 +110,10 @@ export default function HomeScreen({
 
   const [formVisible, setFormVisible] = useState(false);
   const [formSession, setFormSession] = useState(0);
+  const webViewportHeight =
+    Platform.OS === 'web' && typeof window !== 'undefined'
+      ? window.innerHeight
+      : undefined;
 
   const total = books.length;
   const completed = books.filter((item) => item.completed).length;
@@ -197,10 +201,24 @@ export default function HomeScreen({
     books.length === 0 ? <EmptyList /> : <NotFound onReset={resetFilters} />;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView
+      testID="home-screen"
+      style={[
+        styles.safeArea,
+        Platform.OS === 'web'
+          ? {
+              flexGrow: 0,
+              flexShrink: 0,
+              flexBasis: 'auto',
+              height: webViewportHeight,
+            }
+          : null,
+      ]}
+    >
       <View style={styles.screen}>
         <FlatList
           testID="manga-list"
+          style={styles.list}
           data={visible}
           keyExtractor={(item) => String(item.id)}
           renderItem={({ item }) => (
@@ -274,6 +292,10 @@ const styles = StyleSheet.create({
   screen: {
     backgroundColor: colors.background,
     flex: 1,
+  },
+  list: {
+    flex: 1,
+    minHeight: 0,
   },
   listContent: {
     paddingBottom: 34,

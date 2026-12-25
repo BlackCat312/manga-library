@@ -10,7 +10,7 @@ const port = 9345;
 const profile = "C:\\Users\\BlackCat31\\AppData\\Local\\Temp\\edge-mobile-stage4";
 const output = path.join(process.cwd(), "screenshots", "mobile");
 const STORAGE_KEY = "practice:manga-shelf:v1";
-const BASE_URL = "http://127.0.0.1:8085/";
+const BASE_URL = "http://127.0.0.1:4173/";
 await mkdir(output, { recursive: true });
 
 const browser = spawn(edge, [
